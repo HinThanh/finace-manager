@@ -1,0 +1,52 @@
+{
+    "common": {
+        "dashboard": "Dashboard",
+        "transactions": "Transactions",
+        "wallets": "My Wallets",
+        "reports": "Reports",
+        "categories": "Categories",
+        "budgets": "Budgets",
+        "reminders": "Reminders",
+        "logout": "Logout",
+        "search": "Search...",
+        "income": "Income",
+        "expense": "Expense",
+        "balance": "Balance",
+        "summary": "Financial Overview",
+        "total_income": "Total Income:",
+        "total_expense": "Total Expense:",
+        "total_balance": "Balance:",
+        "savings_progress": "Savings Progress",
+        "budget_alerts": "Budget Alerts",
+        "recent_graph": "Last 6 Months Income/Expense",
+        "memo": "Memo",
+        "amount": "Amount",
+        "content": "Description",
+        "date": "Date",
+        "receipt": "Receipt",
+        "actions": "Actions",
+        "no_transactions": "No transactions found"
+    },
+    "sidebar": {
+        "app_name": "Money",
+        "app_subtitle": "Manager",
+        "assets_management": "Assets",
+        "analysis_planning": "Analysis & Planning",
+        "financial_plan": "Financial Plan",
+        "cash_flow_mgmt": "Cash Flow",
+        "tools": "Tools"
+    },
+    "dashboard": {
+        "achievement_rate": "Progress",
+        "self_con_saving": "Savings Goal",
+        "no_new_notifications": "No new notifications",
+        "error_loading_dashboard": "Could not load dashboard data"
+    },
+    "transactions": {
+        "error_loading_tx": "Could not load transactions",
+        "confirm_delete": "Are you sure you want to delete this transaction?",
+        "delete_success": "Transaction deleted",
+        "delete_error": "Could not delete transaction",
+        "other": "Other"
+    }
+}

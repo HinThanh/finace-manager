@@ -1,0 +1,95 @@
+# Expense Tracker Application - Implementation Walkthrough
+
+## Overview
+Built a full-stack expense management application with:
+- **Backend**: Laravel 12 with Sanctum API authentication
+- **Frontend**: React 19 + Vite + Tailwind CSS v4
+- **Database**: MySQL
+
+## Project Structure
+
+```
+expense-tracker/
+├── backend/           # Laravel API
+│   ├── app/
+│   │   ├── Models/            # User, Category, Wallet, Transaction, Transfer, Budget, Reminder
+│   │   ├── Http/Controllers/  # Auth, Category, Wallet, Transaction, Budget, Reminder, Statistics
+│   │   └── Policies/          # Authorization policies
+│   ├── routes/api.php         # 30+ API endpoints
+│   └── config/cors.php        # CORS configuration
+│
+├── frontend/          # React SPA
+│   ├── src/
+│   │   ├── components/        # Sidebar, MainLayout, Loading
+│   │   ├── context/           # AuthContext, ThemeContext
+│   │   ├── pages/             # Dashboard, Transactions, Wallets, Categories, Budgets, Reports, Reminders, Settings
+│   │   └── services/api.js    # Axios API client
+│   └── vite.config.js         # Tailwind v4 + API proxy
+│
+└── database.sql       # MySQL schema
+```
+
+## Key Features
+
+| Feature | Description |
+|---------|-------------|
+| 🔐 Authentication | Register, login, logout with Sanctum tokens |
+| 💰 Wallets | Multiple wallets (cash, bank, e-wallet) with balance tracking |
+| 📊 Transactions | Income/expense tracking with category and wallet assignment |
+| 🗂️ Categories | Custom categories with icons and colors |
+| 🎯 Budgets | Spending limits with progress tracking and warnings |
+| 📈 Reports | Doughnut and line charts for expense analysis |
+| ⏰ Reminders | Recurring payment reminders |
+| 🌙 Dark Mode | Toggle between light/dark themes |
+
+## API Endpoints (30+)
+
+```
+POST   /api/auth/register
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/categories
+GET    /api/wallets
+POST   /api/wallets/transfer
+GET    /api/transactions
+GET    /api/budgets/warnings
+GET    /api/statistics/summary
+GET    /api/statistics/by-category
+...
+```
+
+## Running the Application
+
+### Backend (Laravel)
+```bash
+cd backend
+php artisan serve
+# Runs on http://localhost:8000
+```
+
+### Frontend (React)
+```bash
+cd frontend
+npm run dev
+# Runs on http://localhost:5173
+```
+
+### Database
+```bash
+mysql -u root -p < database.sql
+```
+
+## Verification Results
+
+✅ **Frontend Build**: Successful (563KB JS, 45KB CSS)
+✅ **Backend Routes**: All 30+ API endpoints registered correctly
+✅ **Code Structure**: Clean separation of concerns with contexts, services, and components
+
+## UI Design
+
+The frontend follows modern design principles:
+- **Primary Color**: Indigo (`#6366f1`)
+- **Rounded Corners**: `rounded-xl`, `rounded-2xl`
+- **Shadows**: Subtle shadows with color accents
+- **Animations**: Fade-in and slide-in effects
+- **Responsive**: Mobile-friendly layouts

@@ -1,0 +1,52 @@
+{
+    "common": {
+        "dashboard": "ホーム",
+        "transactions": "取引履歴",
+        "wallets": "マイウォレット",
+        "reports": "収支報告書",
+        "categories": "支出カテゴリ",
+        "budgets": "予算設定",
+        "reminders": "リマインダー設定",
+        "logout": "ログアウト",
+        "search": "検索...",
+        "income": "収入",
+        "expense": "支出",
+        "balance": "残高",
+        "summary": "収支概要",
+        "total_income": "総収入:",
+        "total_expense": "総支出:",
+        "total_balance": "残高:",
+        "savings_progress": "貯金進捗",
+        "budget_alerts": "予算アラート",
+        "recent_graph": "過去6ヶ月の収支グラフ",
+        "memo": "メモ",
+        "amount": "金額",
+        "content": "内容",
+        "date": "日付",
+        "receipt": "証明書",
+        "actions": "アクション",
+        "no_transactions": "該当する取引は見つかりませんでした"
+    },
+    "sidebar": {
+        "app_name": "マネー",
+        "app_subtitle": "マネージャー",
+        "assets_management": "資産管理",
+        "analysis_planning": "分析・計画",
+        "financial_plan": "財務ライフプラン",
+        "cash_flow_mgmt": "収支管理",
+        "tools": "ツール"
+    },
+    "dashboard": {
+        "achievement_rate": "達成率",
+        "self_con_saving": "自律建設貯金",
+        "no_new_notifications": "新しい通知はありません",
+        "error_loading_dashboard": "Dashboardデータを読み込めませんでした"
+    },
+    "transactions": {
+        "error_loading_tx": "取引履歴を読み込めませんでした",
+        "confirm_delete": "この取引を削除してもよろしいですか？",
+        "delete_success": "取引を削除しました",
+        "delete_error": "取引を削除できませんでした",
+        "other": "その他"
+    }
+}

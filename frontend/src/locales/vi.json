@@ -1,0 +1,52 @@
+{
+    "common": {
+        "dashboard": "Trang chủ",
+        "transactions": "Lịch sử giao dịch",
+        "wallets": "Ví của tôi",
+        "reports": "Báo cáo thống kê",
+        "categories": "Danh mục chi tiêu",
+        "budgets": "Thiết lập ngân sách",
+        "reminders": "Nhắc nhở thanh toán",
+        "logout": "Đăng xuất",
+        "search": "Tìm kiếm...",
+        "income": "Thu nhập",
+        "expense": "Chi phí",
+        "balance": "Số dư",
+        "summary": "Tổng quan thu chi",
+        "total_income": "Tổng thu:",
+        "total_expense": "Tổng chi:",
+        "total_balance": "Số dư:",
+        "savings_progress": "Tiến độ tiết kiệm",
+        "budget_alerts": "Cảnh báo ngân sách",
+        "recent_graph": "Biểu đồ thu chi 6 tháng qua",
+        "memo": "Ghi chú nhanh",
+        "amount": "Số tiền",
+        "content": "Nội dung",
+        "date": "Ngày",
+        "receipt": "Chứng từ",
+        "actions": "Thao tác",
+        "no_transactions": "Không tìm thấy giao dịch nào"
+    },
+    "sidebar": {
+        "app_name": "Tiền bạc",
+        "app_subtitle": "Quản lý",
+        "assets_management": "Quản lý tài sản",
+        "analysis_planning": "Phân tích & Lập kế hoạch",
+        "financial_plan": "Kế hoạch tài chính",
+        "cash_flow_mgmt": "Quản lý thu chi",
+        "tools": "Công cụ"
+    },
+    "dashboard": {
+        "achievement_rate": "Tỷ lệ đạt",
+        "self_con_saving": "Tiết kiệm kỷ luật",
+        "no_new_notifications": "Không có thông báo mới",
+        "error_loading_dashboard": "Không thể tải dữ liệu dashboard"
+    },
+    "transactions": {
+        "error_loading_tx": "Không thể tải danh sách giao dịch",
+        "confirm_delete": "Bạn có chắc chắn muốn xóa giao dịch này?",
+        "delete_success": "Xóa giao dịch thành công",
+        "delete_error": "Không thể xóa giao dịch",
+        "other": "Khác"
+    }
+}
