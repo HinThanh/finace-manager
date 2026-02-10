@@ -26,6 +26,7 @@ import api from '../../services/api';
 import { toast } from 'react-toastify';
 import { useTheme } from '../../context/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '../../utils/format';
 
 ChartJS.register(
     ArcElement,
@@ -42,7 +43,7 @@ ChartJS.register(
 
 const Statistics = () => {
     const { isDark } = useTheme();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [loading, setLoading] = useState(true);
     const [summary, setSummary] = useState(null);
     const [periodData, setPeriodData] = useState([]);
@@ -136,7 +137,7 @@ const Statistics = () => {
                             onChange={(e) => setMonth(parseInt(e.target.value))}
                             className="bg-transparent border-none text-sm font-medium px-3 py-2 focus:ring-0 text-slate-700 dark:text-slate-300"
                         >
-                            {months.map(m => <option key={m} value={m}>Tháng {m}</option>)}
+                            {months.map(m => <option key={m} value={m}>{t('statistics.month_label', { month: m })}</option>)}
                         </select>
                         <select
                             value={year}
@@ -179,7 +180,7 @@ const Statistics = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Monthly Trend Bar Chart */}
-                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 space-y-6">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-6">
                     <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider">{t('statistics.monthly_trend')}</h3>
                     <div className="h-64 sm:h-80">
                         <Bar
@@ -197,7 +198,7 @@ const Statistics = () => {
                 </div>
 
                 {/* Category Pie Chart */}
-                <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 space-y-6">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-6">
                     <div className="flex items-center justify-between">
                         <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider">{t('statistics.category_share')}</h3>
                         <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
@@ -226,7 +227,7 @@ const Statistics = () => {
             </div>
 
             {/* Top Categories List */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800">
                 <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider mb-6">{t('statistics.top_categories')}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
                     {categoryData.slice(0, 6).map((item, idx) => (
@@ -250,7 +251,7 @@ const Statistics = () => {
                             </div>
                             <div className="text-right">
                                 <p className="font-medium text-slate-800 dark:text-white">
-                                    ¥{new Intl.NumberFormat('ja-JP').format(item.total)}
+                                    {formatCurrency(item.total, i18n.language)}
                                 </p>
                                 <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest">{item.percent}%</p>
                             </div>
@@ -262,20 +263,23 @@ const Statistics = () => {
     );
 };
 
-const StatCard = ({ title, amount, icon: Icon, color, bgColor }) => (
-    <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 group hover:border-blue-500/30 transition-all">
-        <div className="flex items-start justify-between">
-            <div className="space-y-1">
-                <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest">{title}</p>
-                <h4 className="text-2xl font-semibold text-slate-800 dark:text-white">
-                    ¥{new Intl.NumberFormat('ja-JP').format(amount)}
-                </h4>
-            </div>
-            <div className={`${bgColor} p-3 rounded-2xl group-hover:rotate-12 transition-transform`}>
-                <Icon className={`w-6 h-6 ${color}`} />
+const StatCard = ({ title, amount, icon: Icon, color, bgColor }) => {
+    const { i18n } = useTranslation();
+    return (
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 group hover:border-blue-500/30 transition-all">
+            <div className="flex items-start justify-between">
+                <div className="space-y-1">
+                    <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest">{title}</p>
+                    <h4 className="text-2xl font-semibold text-slate-800 dark:text-white">
+                        {formatCurrency(amount, i18n.language)}
+                    </h4>
+                </div>
+                <div className={`${bgColor} p-3 rounded-xl group-hover:rotate-12 transition-transform`}>
+                    <Icon className={`w-6 h-6 ${color}`} />
+                </div>
             </div>
         </div>
-    </div>
-);
+    );
+};
 
 export default Statistics;

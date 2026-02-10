@@ -11,14 +11,17 @@ import {
     FiFileText,
     FiPaperclip,
     FiMoreVertical,
-    FiX
+    FiX,
+    FiDownload,
+    FiUpload
 } from 'react-icons/fi';
 import api from '../../services/api';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '../../utils/format';
 
 const Transactions = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [transactions, setTransactions] = useState([]);
     const [wallets, setWallets] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -39,6 +42,9 @@ const Transactions = () => {
         transaction_date: new Date().toISOString().split('T')[0]
     });
     const [editingTransaction, setEditingTransaction] = useState(null);
+    const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+    const [importFile, setImportFile] = useState(null);
+    const [importing, setImporting] = useState(false);
 
     useEffect(() => {
         fetchData();
@@ -117,6 +123,53 @@ const Transactions = () => {
         return matchesSearch && matchesType && matchesCategory;
     });
 
+    const handleExport = async (format) => {
+        try {
+            const params = new URLSearchParams();
+            if (filterType !== 'all') params.append('type', filterType);
+            if (filterCategory !== 'all') params.append('category_id', filterCategory);
+            if (searchTerm) params.append('search', searchTerm);
+
+            const response = await api.get(`/export/transactions/${format}?${params.toString()}`, {
+                responseType: 'blob'
+            });
+
+            const ext = format === 'excel' ? 'xlsx' : 'pdf';
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `transactions_${new Date().toISOString().slice(0, 10)}.${ext}`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(url);
+            toast.success(t('export.success'));
+        } catch (error) {
+            toast.error(t('export.error'));
+        }
+    };
+
+    const handleImport = async (e) => {
+        e.preventDefault();
+        if (!importFile) return;
+        setImporting(true);
+        try {
+            const formData = new FormData();
+            formData.append('file', importFile);
+            await api.post('/import/transactions', formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+            toast.success(t('import.success'));
+            setIsImportModalOpen(false);
+            setImportFile(null);
+            fetchData();
+        } catch (error) {
+            toast.error(t('import.error'));
+        } finally {
+            setImporting(false);
+        }
+    };
+
     if (loading && transactions.length === 0) return <div className="flex items-center justify-center min-h-[400px]"><div className="spinner"></div></div>;
 
     return (
@@ -128,8 +181,29 @@ const Transactions = () => {
                 </div>
                 <div className="flex items-center space-x-3">
                     <button
+                        onClick={() => handleExport('excel')}
+                        className="flex items-center space-x-2 px-5 py-4 bg-emerald-500 text-white font-medium rounded-xl shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/40 transform hover:-translate-y-1 transition-all"
+                    >
+                        <FiDownload className="w-5 h-5" />
+                        <span>Excel</span>
+                    </button>
+                    <button
+                        onClick={() => handleExport('pdf')}
+                        className="flex items-center space-x-2 px-5 py-4 bg-rose-500 text-white font-medium rounded-xl shadow-lg shadow-rose-500/30 hover:shadow-rose-500/40 transform hover:-translate-y-1 transition-all"
+                    >
+                        <FiFileText className="w-5 h-5" />
+                        <span>PDF</span>
+                    </button>
+                    <button
+                        onClick={() => setIsImportModalOpen(true)}
+                        className="flex items-center space-x-2 px-5 py-4 bg-amber-500 text-white font-medium rounded-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-500/40 transform hover:-translate-y-1 transition-all"
+                    >
+                        <FiUpload className="w-5 h-5" />
+                        <span>Import</span>
+                    </button>
+                    <button
                         onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
                     >
                         <FiPlus className="w-5 h-5" />
                         <span>{t('transactions.add_new')}</span>
@@ -145,25 +219,25 @@ const Transactions = () => {
                         placeholder={t('common.search')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-12 pr-6 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl text-sm focus:ring-2 focus:ring-primary/20 w-full transition-all outline-none"
+                        className="pl-12 pr-6 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 w-full transition-all outline-none"
                     />
                 </div>
                 <div className="flex items-center space-x-4">
                     <select
                         value={filterType}
                         onChange={(e) => setFilterType(e.target.value)}
-                        className="px-4 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl text-sm outline-none focus:ring-2 focus:ring-primary/20"
+                        className="px-4 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20"
                     >
-                        <option value="all">Tất cả loại</option>
+                        <option value="all">{t('transactions.all_types')}</option>
                         <option value="income">{t('common.income')}</option>
                         <option value="expense">{t('common.expense')}</option>
                     </select>
                     <select
                         value={filterCategory}
                         onChange={(e) => setFilterCategory(e.target.value)}
-                        className="px-4 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl text-sm outline-none focus:ring-2 focus:ring-primary/20 max-w-[200px]"
+                        className="px-4 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 max-w-[200px]"
                     >
-                        <option value="all">Tất cả danh mục</option>
+                        <option value="all">{t('transactions.all_categories')}</option>
                         {categories.map(cat => (
                             <option key={cat.id} value={cat.id}>{cat.name}</option>
                         ))}
@@ -171,7 +245,7 @@ const Transactions = () => {
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-4xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -199,7 +273,7 @@ const Transactions = () => {
                                     </td>
                                     <td className="px-8 py-5">
                                         <span className={`font-semibold text-lg ${tx.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}`}>
-                                            {tx.type === 'income' ? '+' : '-'} {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(tx.amount)}
+                                            {tx.type === 'income' ? '+' : '-'} {formatCurrency(tx.amount, i18n.language)}
                                         </span>
                                     </td>
                                     <td className="px-8 py-5">
@@ -211,7 +285,7 @@ const Transactions = () => {
                                         <div className="flex items-center space-x-2 text-slate-400 dark:text-slate-500">
                                             <FiCalendar className="w-4 h-4" />
                                             <span className="text-sm font-medium">
-                                                {new Date(tx.transaction_date).toLocaleDateString('vi-VN')}
+                                                {new Date(tx.transaction_date).toLocaleDateString(i18n.language === 'vi' ? 'vi-VN' : (i18n.language === 'ja' ? 'ja-JP' : 'en-US'))}
                                             </span>
                                         </div>
                                     </td>
@@ -250,7 +324,7 @@ const Transactions = () => {
             {/* Add Transaction Modal */}
             {isAddModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-[2.5rem] shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('transactions.add_new')}</h2>
                             <button onClick={() => setIsAddModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
@@ -261,7 +335,7 @@ const Transactions = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('transactions.type_label')}</label>
-                                    <div className="flex bg-slate-50 dark:bg-slate-800 p-1 rounded-2xl">
+                                    <div className="flex bg-slate-50 dark:bg-slate-800 p-1 rounded-xl">
                                         <button
                                             type="button"
                                             onClick={() => setNewTransaction({ ...newTransaction, type: 'expense' })}
@@ -284,7 +358,7 @@ const Transactions = () => {
                                         type="number"
                                         required
                                         min="1"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
                                         placeholder="0"
                                         value={newTransaction.amount}
                                         onChange={(e) => setNewTransaction({ ...newTransaction, amount: e.target.value })}
@@ -294,7 +368,7 @@ const Transactions = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('transactions.wallet_label')}</label>
                                     <select
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newTransaction.wallet_id}
                                         onChange={(e) => setNewTransaction({ ...newTransaction, wallet_id: e.target.value })}
                                     >
@@ -306,7 +380,7 @@ const Transactions = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('transactions.category_label')}</label>
                                     <select
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newTransaction.category_id}
                                         onChange={(e) => setNewTransaction({ ...newTransaction, category_id: e.target.value })}
                                     >
@@ -321,7 +395,7 @@ const Transactions = () => {
                                     <input
                                         type="date"
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newTransaction.transaction_date}
                                         onChange={(e) => setNewTransaction({ ...newTransaction, transaction_date: e.target.value })}
                                     />
@@ -329,7 +403,7 @@ const Transactions = () => {
                                 <div className="space-y-2 md:col-span-2">
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('common.content')}</label>
                                     <textarea
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white min-h-[100px]"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white min-h-[100px]"
                                         placeholder="..."
                                         value={newTransaction.description}
                                         onChange={(e) => setNewTransaction({ ...newTransaction, description: e.target.value })}
@@ -340,13 +414,13 @@ const Transactions = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('common.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('transactions.add_new')}
                                 </button>
@@ -359,7 +433,7 @@ const Transactions = () => {
             {/* Edit Transaction Modal */}
             {isEditModalOpen && editingTransaction && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-[2.5rem] shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('transactions.edit_tx')}</h2>
                             <button onClick={() => setIsEditModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
@@ -370,7 +444,7 @@ const Transactions = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('transactions.type_label')}</label>
-                                    <div className="flex bg-slate-50 dark:bg-slate-800 p-1 rounded-2xl">
+                                    <div className="flex bg-slate-50 dark:bg-slate-800 p-1 rounded-xl">
                                         <button
                                             type="button"
                                             onClick={() => setEditingTransaction({ ...editingTransaction, type: 'expense' })}
@@ -393,7 +467,7 @@ const Transactions = () => {
                                         type="number"
                                         required
                                         min="1"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
                                         value={editingTransaction.amount}
                                         onChange={(e) => setEditingTransaction({ ...editingTransaction, amount: e.target.value })}
                                     />
@@ -402,7 +476,7 @@ const Transactions = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('transactions.wallet_label')}</label>
                                     <select
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingTransaction.wallet_id}
                                         onChange={(e) => setEditingTransaction({ ...editingTransaction, wallet_id: e.target.value })}
                                     >
@@ -413,7 +487,7 @@ const Transactions = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('transactions.category_label')}</label>
                                     <select
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingTransaction.category_id}
                                         onChange={(e) => setEditingTransaction({ ...editingTransaction, category_id: e.target.value })}
                                     >
@@ -427,7 +501,7 @@ const Transactions = () => {
                                     <input
                                         type="date"
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingTransaction.transaction_date}
                                         onChange={(e) => setEditingTransaction({ ...editingTransaction, transaction_date: e.target.value })}
                                     />
@@ -435,7 +509,7 @@ const Transactions = () => {
                                 <div className="space-y-2 md:col-span-2">
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('common.content')}</label>
                                     <textarea
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white min-h-[100px]"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white min-h-[100px]"
                                         value={editingTransaction.description}
                                         onChange={(e) => setEditingTransaction({ ...editingTransaction, description: e.target.value })}
                                     />
@@ -445,15 +519,62 @@ const Transactions = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsEditModalOpen(false)}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('common.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('common.confirm')}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Import Modal */}
+            {isImportModalOpen && (
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                    <div className="bg-white dark:bg-slate-900 rounded-xl p-8 w-full max-w-md shadow-2xl border border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center justify-between mb-6">
+                            <h2 className="text-xl font-semibold text-slate-800 dark:text-white">{t('import.title')}</h2>
+                            <button onClick={() => { setIsImportModalOpen(false); setImportFile(null); }}
+                                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors">
+                                <FiX className="w-5 h-5" />
+                            </button>
+                        </div>
+                        <form onSubmit={handleImport} className="space-y-6">
+                            <div className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-6 text-center hover:border-primary/50 transition-colors">
+                                <FiUpload className="w-10 h-10 mx-auto text-slate-400 mb-3" />
+                                <p className="text-sm text-slate-500 mb-3">{t('import.select_file')}</p>
+                                <input
+                                    type="file"
+                                    accept=".xlsx,.xls,.csv"
+                                    onChange={(e) => setImportFile(e.target.files[0])}
+                                    className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+                                />
+                                {importFile && (
+                                    <p className="mt-2 text-sm text-emerald-500 font-medium">{importFile.name}</p>
+                                )}
+                            </div>
+                            <p className="text-xs text-slate-400">{t('import.template_note')}</p>
+                            <div className="flex gap-4">
+                                <button
+                                    type="button"
+                                    onClick={() => { setIsImportModalOpen(false); setImportFile(null); }}
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                >
+                                    {t('common.cancel')}
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={!importFile || importing}
+                                    className="flex-1 py-4 bg-amber-500 text-white font-medium rounded-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-500/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {importing ? t('import.importing') : t('import.title')}
                                 </button>
                             </div>
                         </form>

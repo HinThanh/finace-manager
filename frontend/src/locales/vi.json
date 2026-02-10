@@ -38,7 +38,10 @@
         "edit": "Sửa",
         "delete": "Xóa",
         "save_changes": "Lưu thay đổi",
-        "welcome_back": "Chào mừng quay trở lại!"
+        "welcome_back": "Chào mừng quay trở lại!",
+        "all": "Tất cả",
+        "default": "Mặc định",
+        "no_data": "Không có dữ liệu"
     },
     "auth": {
         "login_title": "Xin chào!",
@@ -86,7 +89,15 @@
         "achievement_rate": "Tỷ lệ đạt",
         "self_con_saving": "Tiết kiệm kỷ luật",
         "no_new_notifications": "Không có thông báo mới",
-        "error_loading_dashboard": "Không thể tải dữ liệu dashboard"
+        "error_loading_dashboard": "Không thể tải dữ liệu dashboard",
+        "hello": "Xin chào,",
+        "welcome_back_subtitle": "Chào mừng quay trở lại với hệ thống quản lý tài chính của bạn",
+        "day": "Ngày",
+        "week": "Tuần",
+        "month": "Tháng",
+        "stable": "Ổn định",
+        "encouragement": "Bạn đang làm rất tốt!",
+        "smart_tips": "Gợi ý thông minh"
     },
     "transactions": {
         "error_loading_tx": "Không thể tải danh sách giao dịch",
@@ -113,13 +124,16 @@
         "cancel": "Hủy",
         "save": "Lưu",
         "confirm": "Xác nhận",
-        "add": "Thêm"
+        "add": "Thêm",
+        "all_types": "Tất cả loại",
+        "all_categories": "Tất cả danh mục"
     },
     "statistics": {
         "error_loading": "Không thể tải dữ liệu thống kê",
         "monthly_trend": "Xu hướng Thu chi",
         "category_share": "Phân bổ theo danh mục",
-        "top_categories": "Top danh mục sử dụng"
+        "top_categories": "Top danh mục sử dụng",
+        "month_label": "Tháng {{month}}"
     },
     "wallets": {
         "title": "Ví của tôi",
@@ -167,7 +181,8 @@
         "icon_label": "Biểu tượng",
         "color_label": "Màu sắc",
         "confirm_delete": "Bạn có chắc chắn muốn xóa danh mục này?",
-        "error_loading": "Không thể tải danh sách danh mục"
+        "error_loading": "Không thể tải danh sách danh mục",
+        "name_placeholder": "Tên danh mục..."
     },
     "budgets": {
         "title": "Kế hoạch ngân sách",
@@ -191,7 +206,9 @@
         "yearly": "Hàng năm",
         "spent": "Đã chi",
         "remaining": "Còn lại",
-        "limit": "Giới hạn"
+        "limit": "Giới hạn",
+        "all_categories": "Tất cả",
+        "alert_at": "Cảnh báo (%)"
     },
     "reminders": {
         "title": "Lời nhắc & Đăng ký",
@@ -202,5 +219,27 @@
         "mark_paid": "Đã thanh toán",
         "error_loading": "Không thể tải danh sách nhắc nhở",
         "mark_success": "Đã đánh dấu hoàn thành"
+    },
+    "export": {
+        "success": "Xuất file thành công!",
+        "error": "Không thể xuất file, vui lòng thử lại"
+    },
+    "import": {
+        "title": "Nhập dữ liệu",
+        "select_file": "Chọn file Excel (.xlsx)",
+        "importing": "Đang nhập...",
+        "success": "Nhập dữ liệu thành công!",
+        "error": "Không thể nhập dữ liệu",
+        "template_note": "File phải có các cột: Ngày, Loại, Danh mục, Ví, Số tiền, Ghi chú"
+    },
+    "backup": {
+        "title": "Sao lưu & Khôi phục",
+        "export_data": "Sao lưu dữ liệu",
+        "import_data": "Khôi phục dữ liệu",
+        "export_success": "Sao lưu thành công!",
+        "import_success": "Khôi phục thành công!",
+        "export_error": "Không thể sao lưu",
+        "import_error": "Không thể khôi phục",
+        "confirm_restore": "Dữ liệu hiện tại sẽ bị ghi đè. Bạn có chắc chắn?"
     }
 }

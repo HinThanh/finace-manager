@@ -5,9 +5,28 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Budget;
 use Illuminate\Http\Request;
+use OpenApi\Attributes as OA;
 
 class BudgetController extends Controller
 {
+    #[OA\Get(
+        path: "/api/budgets",
+        summary: "List all active budgets with calculation data",
+        security: [["bearerAuth" => []]],
+        tags: ["Budgets"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "List of budgets with status",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "array", items: new OA\Items(type: "object"))
+                    ]
+                )
+            )
+        ]
+    )]
     public function index(Request $request)
     {
         $budgets = $request->user()->budgets()
@@ -30,6 +49,29 @@ class BudgetController extends Controller
         ]);
     }
 
+    #[OA\Post(
+        path: "/api/budgets",
+        summary: "Create a new budget for a category",
+        security: [["bearerAuth" => []]],
+        tags: ["Budgets"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "category_id", type: "integer", example: 1),
+                    new OA\Property(property: "amount", type: "number", example: 5000000),
+                    new OA\Property(property: "period", type: "string", enum: ["daily", "weekly", "monthly", "yearly"], example: "monthly"),
+                    new OA\Property(property: "start_date", type: "string", format: "date", example: "2024-03-01"),
+                    new OA\Property(property: "end_date", type: "string", format: "date", example: "2024-03-31"),
+                    new OA\Property(property: "notify_at_percent", type: "integer", example: 80)
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: "Budget created"),
+            new OA\Response(response: 400, description: "Budget already exists for this category")
+        ]
+    )]
     public function store(Request $request)
     {
         $request->validate([
@@ -50,7 +92,7 @@ class BudgetController extends Controller
         if ($exists) {
             return response()->json([
                 'success' => false,
-                'message' => 'Đã tồn tại ngân sách cho danh mục này'
+                'message' => __('budgets.already_exists')
             ], 400);
         }
 
@@ -68,11 +110,23 @@ class BudgetController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Tạo ngân sách thành công',
+            'message' => __('budgets.created'),
             'data' => $budget
         ], 201);
     }
 
+    #[OA\Get(
+        path: "/api/budgets/{id}",
+        summary: "Get budget details",
+        security: [["bearerAuth" => []]],
+        tags: ["Budgets"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Budget details")
+        ]
+    )]
     public function show(Budget $budget)
     {
         $this->authorize('view', $budget);
@@ -88,6 +142,29 @@ class BudgetController extends Controller
         ]);
     }
 
+    #[OA\Put(
+        path: "/api/budgets/{id}",
+        summary: "Update budget",
+        security: [["bearerAuth" => []]],
+        tags: ["Budgets"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "amount", type: "number"),
+                    new OA\Property(property: "period", type: "string", enum: ["daily", "weekly", "monthly", "yearly"]),
+                    new OA\Property(property: "start_date", type: "string", format: "date"),
+                    new OA\Property(property: "end_date", type: "string", format: "date"),
+                    new OA\Property(property: "notify_at_percent", type: "integer")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Budget updated")
+        ]
+    )]
     public function update(Request $request, Budget $budget)
     {
         $this->authorize('update', $budget);
@@ -112,11 +189,23 @@ class BudgetController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Cập nhật ngân sách thành công',
+            'message' => __('budgets.updated'),
             'data' => $budget
         ]);
     }
 
+    #[OA\Delete(
+        path: "/api/budgets/{id}",
+        summary: "Deactivate budget",
+        security: [["bearerAuth" => []]],
+        tags: ["Budgets"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Budget deactivated")
+        ]
+    )]
     public function destroy(Budget $budget)
     {
         $this->authorize('delete', $budget);
@@ -125,10 +214,28 @@ class BudgetController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Xoá ngân sách thành công'
+            'message' => __('budgets.deleted')
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/budgets/warnings",
+        summary: "Get budgets that have reached notification threshold",
+        security: [["bearerAuth" => []]],
+        tags: ["Budgets"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "List of budget warnings",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "array", items: new OA\Items(type: "object"))
+                    ]
+                )
+            )
+        ]
+    )]
     public function getWarnings(Request $request)
     {
         $warnings = $request->user()->budgets()

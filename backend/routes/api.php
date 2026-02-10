@@ -8,6 +8,10 @@ use App\Http\Controllers\Api\TransactionController;
 use App\Http\Controllers\Api\BudgetController;
 use App\Http\Controllers\Api\ReminderController;
 use App\Http\Controllers\Api\StatisticsController;
+use App\Http\Controllers\Api\ExportController;
+use App\Http\Controllers\Api\BackupController;
+use App\Http\Controllers\Api\SuggestionController;
+use App\Http\Controllers\Api\AdminController;
 
 // Public routes
 Route::prefix('auth')->group(function () {
@@ -65,5 +69,30 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/by-category', [StatisticsController::class, 'getByCategory']);
         Route::get('/by-period', [StatisticsController::class, 'getByPeriod']);
         Route::get('/top-expenses', [StatisticsController::class, 'getTopExpenseCategories']);
+    });
+
+    // Export
+    Route::prefix('export')->group(function () {
+        Route::get('/transactions/excel', [ExportController::class, 'exportExcel']);
+        Route::get('/transactions/pdf', [ExportController::class, 'exportPdf']);
+    });
+
+    // Import
+    Route::post('/import/transactions', [ExportController::class, 'importExcel']);
+
+    // Backup & Restore
+    Route::prefix('backup')->group(function () {
+        Route::get('/export', [BackupController::class, 'exportData']);
+        Route::post('/import', [BackupController::class, 'importData']);
+    });
+
+    // Smart Suggestions
+    Route::get('/suggestions', [SuggestionController::class, 'getSuggestions']);
+
+    // Admin Panel
+    Route::middleware(\App\Http\Middleware\AdminMiddleware::class)->prefix('admin')->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'dashboard']);
+        Route::get('/users', [AdminController::class, 'users']);
+        Route::delete('/users/{user}', [AdminController::class, 'deleteUser']);
     });
 });

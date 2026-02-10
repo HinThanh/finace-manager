@@ -4,9 +4,10 @@ import api from '../../services/api';
 import { toast } from 'react-toastify';
 
 import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '../../utils/format';
 
 const Wallets = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [wallets, setWallets] = useState([]);
     const [loading, setLoading] = useState(true);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -96,14 +97,14 @@ const Wallets = () => {
                 <div className="flex items-center space-x-3">
                     <button
                         onClick={() => setIsTransferModalOpen(true)}
-                        className="flex items-center justify-center space-x-2 px-6 py-4 bg-slate-100 dark:bg-slate-800 text-slate-950 dark:text-white font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                        className="flex items-center justify-center space-x-2 px-6 py-4 bg-slate-100 dark:bg-slate-800 text-slate-950 dark:text-white font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                     >
                         <FiArrowRight className="w-5 h-5" />
                         <span>{t('wallets.transfer')}</span>
                     </button>
                     <button
                         onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
                     >
                         <FiPlus className="w-5 h-5" />
                         <span>{t('wallets.add_new')}</span>
@@ -113,7 +114,7 @@ const Wallets = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {wallets.map((wallet) => (
-                    <div key={wallet.id} className="relative overflow-hidden bg-linear-to-br from-slate-900 to-slate-800 p-8 rounded-[2.5rem] shadow-2xl text-white group hover:-translate-y-2 transition-all duration-300">
+                    <div key={wallet.id} className="relative overflow-hidden bg-linear-to-br from-slate-900 to-slate-800 p-8 rounded-xl shadow-2xl text-white group hover:-translate-y-2 transition-all duration-300">
                         <div className="relative z-10">
                             <div className="flex justify-between items-start mb-12">
                                 <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-2xl">
@@ -144,7 +145,7 @@ const Wallets = () => {
                             </div>
                             <div className="space-y-1">
                                 <p className="text-slate-400 font-medium text-sm tracking-wide">{t('wallets.current_balance')}</p>
-                                <h3 className="text-3xl font-semibold tracking-tight">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(wallet.balance)}</h3>
+                                <h3 className="text-3xl font-semibold tracking-tight">{formatCurrency(wallet.balance, i18n.language)}</h3>
                             </div>
                             <div className="mt-12 flex items-center justify-between">
                                 <p className="text-xl font-semibold">{wallet.name}</p>
@@ -161,7 +162,7 @@ const Wallets = () => {
             {/* Add Wallet Modal */}
             {isAddModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl border border-slate-100 dark:border-slate-800 animate-slideUp">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 animate-slideUp">
                         <h2 className="text-2xl font-semibold text-slate-800 dark:text-white mb-6">{t('wallets.add_new')}</h2>
                         <form onSubmit={handleAddWallet} className="space-y-6">
                             <div className="space-y-2">
@@ -169,7 +170,7 @@ const Wallets = () => {
                                 <input
                                     type="text"
                                     required
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     placeholder="Ví dụ: Tiền mặt, ATM..."
                                     value={newWallet.name}
                                     onChange={(e) => setNewWallet({ ...newWallet, name: e.target.value })}
@@ -178,7 +179,7 @@ const Wallets = () => {
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('wallets.type_label')}</label>
                                 <select
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={newWallet.type}
                                     onChange={(e) => setNewWallet({ ...newWallet, type: e.target.value })}
                                 >
@@ -193,7 +194,7 @@ const Wallets = () => {
                                 <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('wallets.initial_balance')}</label>
                                 <input
                                     type="number"
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={newWallet.balance}
                                     onChange={(e) => setNewWallet({ ...newWallet, balance: e.target.value })}
                                 />
@@ -202,13 +203,13 @@ const Wallets = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('common.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('wallets.confirm_add')}
                                 </button>
@@ -221,7 +222,7 @@ const Wallets = () => {
             {/* Edit Wallet Modal */}
             {isEditModalOpen && editingWallet && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl border border-slate-100 dark:border-slate-800 animate-slideUp">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 animate-slideUp">
                         <h2 className="text-2xl font-semibold text-slate-800 dark:text-white mb-6">{t('wallets.edit_wallet')}</h2>
                         <form onSubmit={handleEditWallet} className="space-y-6">
                             <div className="space-y-2">
@@ -229,7 +230,7 @@ const Wallets = () => {
                                 <input
                                     type="text"
                                     required
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={editingWallet.name}
                                     onChange={(e) => setEditingWallet({ ...editingWallet, name: e.target.value })}
                                 />
@@ -237,7 +238,7 @@ const Wallets = () => {
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('wallets.type_label')}</label>
                                 <select
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={editingWallet.type}
                                     onChange={(e) => setEditingWallet({ ...editingWallet, type: e.target.value })}
                                 >
@@ -255,13 +256,13 @@ const Wallets = () => {
                                         setIsEditModalOpen(false);
                                         setEditingWallet(null);
                                     }}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('common.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('wallets.confirm_edit')}
                                 </button>
@@ -274,26 +275,26 @@ const Wallets = () => {
             {/* Transfer Modal */}
             {isTransferModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl border border-slate-100 dark:border-slate-800 animate-slideUp">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 animate-slideUp">
                         <h2 className="text-2xl font-semibold text-slate-800 dark:text-white mb-6">{t('wallets.transfer')}</h2>
                         <form onSubmit={handleTransfer} className="space-y-6">
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('wallets.from_wallet')}</label>
                                 <select
                                     required
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={transfer.from_wallet_id}
                                     onChange={(e) => setTransfer({ ...transfer, from_wallet_id: e.target.value })}
                                 >
                                     <option value="">{t('wallets.select_source')}</option>
-                                    {wallets.map(w => <option key={w.id} value={w.id}>{w.name} ({new Intl.NumberFormat('vi-VN').format(w.balance)}đ)</option>)}
+                                    {wallets.map(w => <option key={w.id} value={w.id}>{w.name} ({formatCurrency(w.balance, i18n.language)})</option>)}
                                 </select>
                             </div>
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('wallets.to_wallet')}</label>
                                 <select
                                     required
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={transfer.to_wallet_id}
                                     onChange={(e) => setTransfer({ ...transfer, to_wallet_id: e.target.value })}
                                 >
@@ -309,7 +310,7 @@ const Wallets = () => {
                                     type="number"
                                     required
                                     min="1"
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={transfer.amount}
                                     onChange={(e) => setTransfer({ ...transfer, amount: e.target.value })}
                                 />
@@ -318,7 +319,7 @@ const Wallets = () => {
                                 <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('wallets.description')}</label>
                                 <input
                                     type="text"
-                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                    className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                     value={transfer.description}
                                     onChange={(e) => setTransfer({ ...transfer, description: e.target.value })}
                                 />
@@ -327,13 +328,13 @@ const Wallets = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsTransferModalOpen(false)}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('common.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('wallets.confirm_transfer')}
                                 </button>

@@ -1,0 +1,55 @@
+{
+    "auth": {
+        "register_success": "Đăng ký thành công",
+        "login_success": "Đăng nhập thành công",
+        "login_failed": "Thông tin đăng nhập không chính xác",
+        "logout_success": "Đăng xuất thành công",
+        "profile_updated": "Cập nhật thông tin thành công",
+        "password_changed": "Đổi mật khẩu thành công",
+        "password_incorrect": "Mật khẩu hiện tại không chính xác"
+    },
+    "wallets": {
+        "default_cash": "Tiền mặt",
+        "created": "Tạo ví thành công",
+        "updated": "Cập nhật ví thành công",
+        "deleted": "Xoá ví thành công",
+        "not_found": "Không tìm thấy ví",
+        "transfer_success": "Chuyển tiền thành công",
+        "insufficient_balance": "Số dư không đủ",
+        "cannot_delete_default": "Không thể xoá ví mặc định",
+        "cannot_delete_with_transactions": "Không thể xoá ví đã có giao dịch"
+    },
+    "transactions": {
+        "created": "Thêm giao dịch thành công",
+        "updated": "Cập nhật giao dịch thành công",
+        "deleted": "Xoá giao dịch thành công",
+        "not_found": "Không tìm thấy giao dịch"
+    },
+    "categories": {
+        "created": "Tạo danh mục thành công",
+        "updated": "Cập nhật danh mục thành công",
+        "deleted": "Xoá danh mục thành công",
+        "not_found": "Không tìm thấy danh mục",
+        "cannot_edit_default": "Không thể sửa danh mục mặc định",
+        "cannot_delete_default": "Không thể xoá danh mục mặc định",
+        "cannot_delete_with_transactions": "Không thể xoá danh mục đã có giao dịch"
+    },
+    "budgets": {
+        "created": "Thiết lập ngân sách thành công",
+        "updated": "Cập nhật ngân sách thành công",
+        "deleted": "Xoá ngân sách thành công",
+        "not_found": "Không tìm thấy ngân sách",
+        "already_exists": "Đã tồn tại ngân sách cho danh mục này"
+    },
+    "reminders": {
+        "created": "Tạo nhắc nhở thành công",
+        "updated": "Cập nhật nhắc nhở thành công",
+        "deleted": "Xoá nhắc nhở thành công",
+        "not_found": "Không tìm thấy nhắc nhở",
+        "marked_complete": "Đã đánh dấu hoàn thành"
+    },
+    "common": {
+        "error": "Đã có lỗi xảy ra",
+        "unauthorized": "Không có quyền truy cập"
+    }
+}

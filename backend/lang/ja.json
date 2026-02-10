@@ -1,0 +1,55 @@
+{
+    "auth": {
+        "register_success": "ユーザー登録が完了しました",
+        "login_success": "ログインしました",
+        "login_failed": "ログイン情報が正しくありません",
+        "logout_success": "ログアウトしました",
+        "profile_updated": "プロフィールを更新しました",
+        "password_changed": "パスワードを変更しました",
+        "password_incorrect": "現在のパスワードが正しくありません"
+    },
+    "wallets": {
+        "default_cash": "現金",
+        "created": "ウォレットを作成しました",
+        "updated": "ウォレットを更新しました",
+        "deleted": "ウォレットを削除しました",
+        "not_found": "ウォレットが見つかりません",
+        "insufficient_balance": "残高が不足しています",
+        "cannot_delete_default": "デフォルトのウォレットは削除できません",
+        "cannot_delete_with_transactions": "取引履歴のあるウォレットは削除できません",
+        "transfer_success": "送金が完了しました"
+    },
+    "transactions": {
+        "created": "取引を追加しました",
+        "updated": "取引を更新しました",
+        "deleted": "取引を削除しました",
+        "not_found": "取引が見つかりません"
+    },
+    "categories": {
+        "created": "カテゴリを作成しました",
+        "updated": "カテゴリを更新しました",
+        "deleted": "カテゴリを削除しました",
+        "not_found": "カテゴリが見つかりません",
+        "cannot_edit_default": "デフォルトのカテゴリは編集できません",
+        "cannot_delete_default": "デフォルトのカテゴリは削除できません",
+        "cannot_delete_with_transactions": "取引履歴のあるカテゴリは削除できません"
+    },
+    "budgets": {
+        "created": "予算を設定しました",
+        "updated": "予算を更新しました",
+        "deleted": "予算を削除しました",
+        "not_found": "予算が見つかりません",
+        "already_exists": "このカテゴリの予算は既に存在します"
+    },
+    "reminders": {
+        "created": "リマインダーを作成しました",
+        "updated": "リマインダーを更新しました",
+        "deleted": "リマインダーを削除しました",
+        "not_found": "リマインダーが見つかりません",
+        "marked_complete": "完了としてマークしました"
+    },
+    "common": {
+        "error": "エラーが発生しました",
+        "unauthorized": "アクセス権限がありません"
+    }
+}

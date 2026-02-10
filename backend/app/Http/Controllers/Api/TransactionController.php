@@ -7,9 +7,38 @@ use App\Models\Transaction;
 use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use OpenApi\Attributes as OA;
 
 class TransactionController extends Controller
 {
+    #[OA\Get(
+        path: "/api/transactions",
+        summary: "List and filter transactions",
+        security: [["bearerAuth" => []]],
+        tags: ["Transactions"],
+        parameters: [
+            new OA\Parameter(name: "type", in: "query", schema: new OA\Schema(type: "string", enum: ["income", "expense"])),
+            new OA\Parameter(name: "category_id", in: "query", schema: new OA\Schema(type: "integer")),
+            new OA\Parameter(name: "wallet_id", in: "query", schema: new OA\Schema(type: "integer")),
+            new OA\Parameter(name: "start_date", in: "query", schema: new OA\Schema(type: "string", format: "date")),
+            new OA\Parameter(name: "end_date", in: "query", schema: new OA\Schema(type: "string", format: "date")),
+            new OA\Parameter(name: "period", in: "query", schema: new OA\Schema(type: "string", enum: ["today", "this_week", "this_month", "this_year"])),
+            new OA\Parameter(name: "search", in: "query", schema: new OA\Schema(type: "string")),
+            new OA\Parameter(name: "per_page", in: "query", schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Paginated transactions",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function index(Request $request)
     {
         $query = $request->user()->transactions()->with(['category', 'wallet']);
@@ -54,6 +83,37 @@ class TransactionController extends Controller
         ]);
     }
 
+    #[OA\Post(
+        path: "/api/transactions",
+        summary: "Create a new transaction",
+        security: [["bearerAuth" => []]],
+        tags: ["Transactions"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "wallet_id", type: "integer", example: 1),
+                    new OA\Property(property: "category_id", type: "integer", example: 1),
+                    new OA\Property(property: "type", type: "string", enum: ["income", "expense"], example: "expense"),
+                    new OA\Property(property: "amount", type: "number", example: 150000),
+                    new OA\Property(property: "description", type: "string", example: "Dinner with friends"),
+                    new OA\Property(property: "transaction_date", type: "string", format: "date", example: "2024-03-20")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: "Transaction created",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function store(Request $request)
     {
         $request->validate([
@@ -92,11 +152,32 @@ class TransactionController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Tạo giao dịch thành công',
+            'message' => __('transactions.created'),
             'data' => $transaction
         ], 201);
     }
 
+    #[OA\Get(
+        path: "/api/transactions/{id}",
+        summary: "Get transaction details",
+        security: [["bearerAuth" => []]],
+        tags: ["Transactions"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Transaction details",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function show(Transaction $transaction)
     {
         $this->authorize('view', $transaction);
@@ -109,6 +190,30 @@ class TransactionController extends Controller
         ]);
     }
 
+    #[OA\Put(
+        path: "/api/transactions/{id}",
+        summary: "Update transaction",
+        security: [["bearerAuth" => []]],
+        tags: ["Transactions"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "wallet_id", type: "integer"),
+                    new OA\Property(property: "category_id", type: "integer"),
+                    new OA\Property(property: "type", type: "string", enum: ["income", "expense"]),
+                    new OA\Property(property: "amount", type: "number"),
+                    new OA\Property(property: "description", type: "string"),
+                    new OA\Property(property: "transaction_date", type: "string", format: "date")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Transaction updated")
+        ]
+    )]
     public function update(Request $request, Transaction $transaction)
     {
         $this->authorize('update', $transaction);
@@ -160,11 +265,23 @@ class TransactionController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Cập nhật giao dịch thành công',
+            'message' => __('transactions.updated'),
             'data' => $transaction
         ]);
     }
 
+    #[OA\Delete(
+        path: "/api/transactions/{id}",
+        summary: "Delete transaction",
+        security: [["bearerAuth" => []]],
+        tags: ["Transactions"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Transaction deleted")
+        ]
+    )]
     public function destroy(Transaction $transaction)
     {
         $this->authorize('delete', $transaction);
@@ -184,10 +301,28 @@ class TransactionController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Xoá giao dịch thành công'
+            'message' => __('transactions.deleted')
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/transactions/recent",
+        summary: "Get 10 most recent transactions",
+        security: [["bearerAuth" => []]],
+        tags: ["Transactions"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Recent transactions",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "array", items: new OA\Items(type: "object"))
+                    ]
+                )
+            )
+        ]
+    )]
     public function getRecent(Request $request)
     {
         $transactions = $request->user()->transactions()

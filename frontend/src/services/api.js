@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 import axios from 'axios';
 
 const api = axios.create({
@@ -15,6 +16,10 @@ api.interceptors.request.use(
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
+
+        // Add Accept-Language header based on current i18n language
+        config.headers['Accept-Language'] = i18n.language || 'vi';
+
         return config;
     },
     (error) => Promise.reject(error)

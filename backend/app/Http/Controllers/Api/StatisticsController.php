@@ -7,9 +7,31 @@ use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use OpenApi\Attributes as OA;
 
 class StatisticsController extends Controller
 {
+    #[OA\Get(
+        path: "/api/statistics/summary",
+        summary: "Get financial summary for a period",
+        security: [["bearerAuth" => []]],
+        tags: ["Statistics"],
+        parameters: [
+            new OA\Parameter(name: "period", in: "query", schema: new OA\Schema(type: "string", enum: ["today", "week", "month", "year"], default: "month"))
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Financial summary",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function getSummary(Request $request)
     {
         $user = $request->user();
@@ -58,6 +80,19 @@ class StatisticsController extends Controller
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/statistics/by-category",
+        summary: "Get expense/income breakdown by category",
+        security: [["bearerAuth" => []]],
+        tags: ["Statistics"],
+        parameters: [
+            new OA\Parameter(name: "type", in: "query", schema: new OA\Schema(type: "string", enum: ["income", "expense"], default: "expense")),
+            new OA\Parameter(name: "period", in: "query", schema: new OA\Schema(type: "string", enum: ["week", "month", "year"], default: "month"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Category breakdown")
+        ]
+    )]
     public function getByCategory(Request $request)
     {
         $user = $request->user();
@@ -116,6 +151,20 @@ class StatisticsController extends Controller
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/statistics/by-period",
+        summary: "Get income/expense trend over time",
+        security: [["bearerAuth" => []]],
+        tags: ["Statistics"],
+        parameters: [
+            new OA\Parameter(name: "group_by", in: "query", schema: new OA\Schema(type: "string", enum: ["day", "week", "month"], default: "day")),
+            new OA\Parameter(name: "type", in: "query", schema: new OA\Schema(type: "string", enum: ["income", "expense"])),
+            new OA\Parameter(name: "limit", in: "query", schema: new OA\Schema(type: "integer", default: 30))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Trend data")
+        ]
+    )]
     public function getByPeriod(Request $request)
     {
         $user = $request->user();
@@ -180,6 +229,19 @@ class StatisticsController extends Controller
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/statistics/top-expenses",
+        summary: "Get top expense categories",
+        security: [["bearerAuth" => []]],
+        tags: ["Statistics"],
+        parameters: [
+            new OA\Parameter(name: "limit", in: "query", schema: new OA\Schema(type: "integer", default: 5)),
+            new OA\Parameter(name: "period", in: "query", schema: new OA\Schema(type: "string", enum: ["week", "month", "year"], default: "month"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Top expense categories")
+        ]
+    )]
     public function getTopExpenseCategories(Request $request)
     {
         $user = $request->user();

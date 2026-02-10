@@ -1,0 +1,55 @@
+{
+    "auth": {
+        "register_success": "Registration successful",
+        "login_success": "Login successful",
+        "login_failed": "Invalid credentials",
+        "logout_success": "Logout successful",
+        "profile_updated": "Profile updated successfully",
+        "password_changed": "Password changed successfully",
+        "password_incorrect": "Current password is incorrect"
+    },
+    "wallets": {
+        "default_cash": "Cash",
+        "created": "Wallet created successfully",
+        "updated": "Wallet updated successfully",
+        "deleted": "Wallet deleted successfully",
+        "not_found": "Wallet not found",
+        "transfer_success": "Transfer successful",
+        "insufficient_balance": "Insufficient balance",
+        "cannot_delete_default": "Cannot delete default wallet",
+        "cannot_delete_with_transactions": "Cannot delete wallet with transactions"
+    },
+    "transactions": {
+        "created": "Transaction added successfully",
+        "updated": "Transaction updated successfully",
+        "deleted": "Transaction deleted successfully",
+        "not_found": "Transaction not found"
+    },
+    "categories": {
+        "created": "Category created successfully",
+        "updated": "Category updated successfully",
+        "deleted": "Category deleted successfully",
+        "not_found": "Category not found",
+        "cannot_edit_default": "Cannot edit default category",
+        "cannot_delete_default": "Cannot delete default category",
+        "cannot_delete_with_transactions": "Cannot delete category with transactions"
+    },
+    "budgets": {
+        "created": "Budget set successfully",
+        "updated": "Budget updated successfully",
+        "deleted": "Budget deleted successfully",
+        "not_found": "Budget not found",
+        "already_exists": "Budget already exists for this category"
+    },
+    "reminders": {
+        "created": "Reminder created successfully",
+        "updated": "Reminder updated successfully",
+        "deleted": "Reminder deleted successfully",
+        "not_found": "Reminder not found",
+        "marked_complete": "Marked as complete"
+    },
+    "common": {
+        "error": "An error occurred",
+        "unauthorized": "Unauthorized"
+    }
+}

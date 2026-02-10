@@ -7,9 +7,40 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use OpenApi\Attributes as OA;
 
 class AuthController extends Controller
 {
+    #[OA\Post(
+        path: "/api/auth/register",
+        summary: "User Registration",
+        tags: ["Authentication"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "name", type: "string", example: "John Doe"),
+                    new OA\Property(property: "email", type: "string", format: "email", example: "john@example.com"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "password123"),
+                    new OA\Property(property: "password_confirmation", type: "string", format: "password", example: "password123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: "Registration successful",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "message", type: "string", example: "Đăng ký thành công"),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            ),
+            new OA\Response(response: 422, description: "Validation error")
+        ]
+    )]
     public function register(Request $request)
     {
         $request->validate([
@@ -26,7 +57,7 @@ class AuthController extends Controller
 
         // Create default wallet
         $user->wallets()->create([
-            'name' => 'Tiền mặt',
+            'name' => __('wallets.default_cash'),
             'type' => 'cash',
             'balance' => 0,
             'icon' => '💵',
@@ -38,7 +69,7 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Đăng ký thành công',
+            'message' => __('auth.register_success'),
             'data' => [
                 'user' => $user,
                 'token' => $token,
@@ -46,6 +77,37 @@ class AuthController extends Controller
         ], 201);
     }
 
+    #[OA\Post(
+        path: "/api/auth/login",
+        summary: "User Login",
+        tags: ["Authentication"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "email", type: "string", format: "email", example: "user@example.com"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "password123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Login successful",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "message", type: "string", example: "Đăng nhập thành công"),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 401,
+                description: "Invalid credentials"
+            )
+        ]
+    )]
     public function login(Request $request)
     {
         $request->validate([
@@ -57,7 +119,7 @@ class AuthController extends Controller
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['Email hoặc mật khẩu không đúng.'],
+                'email' => [__('auth.login_failed')],
             ]);
         }
 
@@ -65,7 +127,7 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Đăng nhập thành công',
+            'message' => __('auth.login_success'),
             'data' => [
                 'user' => $user,
                 'token' => $token,
@@ -73,16 +135,52 @@ class AuthController extends Controller
         ]);
     }
 
+    #[OA\Post(
+        path: "/api/auth/logout",
+        summary: "User Logout",
+        security: [["bearerAuth" => []]],
+        tags: ["Authentication"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Logout successful",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "message", type: "string", example: "Đăng xuất thành công")
+                    ]
+                )
+            )
+        ]
+    )]
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
             'success' => true,
-            'message' => 'Đăng xuất thành công'
+            'message' => __('auth.logout_success')
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/auth/user",
+        summary: "Get Current User",
+        security: [["bearerAuth" => []]],
+        tags: ["Authentication"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "User details",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function user(Request $request)
     {
         return response()->json([
@@ -91,6 +189,34 @@ class AuthController extends Controller
         ]);
     }
 
+    #[OA\Put(
+        path: "/api/user/profile",
+        summary: "Update User Profile",
+        security: [["bearerAuth" => []]],
+        tags: ["User Profile"],
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "name", type: "string", example: "John Doe"),
+                    new OA\Property(property: "email", type: "string", example: "john@example.com"),
+                    new OA\Property(property: "avatar", type: "string", example: "https://example.com/avatar.jpg")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Profile updated successfully",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "message", type: "string", example: "Cập nhật thông tin thành công"),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function updateProfile(Request $request)
     {
         $user = $request->user();
@@ -105,11 +231,40 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Cập nhật thông tin thành công',
+            'message' => __('auth.profile_updated'),
             'data' => $user
         ]);
     }
 
+    #[OA\Put(
+        path: "/api/user/password",
+        summary: "Change Password",
+        security: [["bearerAuth" => []]],
+        tags: ["User Profile"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "current_password", type: "string", format: "password", example: "oldpassword123"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "newpassword123"),
+                    new OA\Property(property: "password_confirmation", type: "string", format: "password", example: "newpassword123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Password changed successfully",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "message", type: "string", example: "Đổi mật khẩu thành công")
+                    ]
+                )
+            ),
+            new OA\Response(response: 422, description: "Validation error")
+        ]
+    )]
     public function changePassword(Request $request)
     {
         $request->validate([
@@ -121,7 +276,7 @@ class AuthController extends Controller
 
         if (!Hash::check($request->current_password, $user->password)) {
             throw ValidationException::withMessages([
-                'current_password' => ['Mật khẩu hiện tại không đúng.'],
+                'current_password' => [__('auth.password_incorrect')],
             ]);
         }
 
@@ -131,7 +286,7 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Đổi mật khẩu thành công'
+            'message' => __('auth.password_changed')
         ]);
     }
 }

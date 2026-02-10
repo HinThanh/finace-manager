@@ -3,9 +3,10 @@ import { FiPlus, FiTarget, FiAlertCircle, FiEdit2, FiTrash2, FiX } from 'react-i
 import api from '../../services/api';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '../../utils/format';
 
 const Budgets = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [budgets, setBudgets] = useState([]);
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -98,14 +99,14 @@ const Budgets = () => {
                 </div>
                 <button
                     onClick={() => setIsAddModalOpen(true)}
-                    className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                    className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
                 >
                     <FiPlus className="w-5 h-5" />
                     <span>{t('budgets.add_new')}</span>
                 </button>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -127,16 +128,16 @@ const Budgets = () => {
                                                 <FiTarget />
                                             </div>
                                             <span className="font-medium text-slate-800 dark:text-slate-200">
-                                                {budget.category?.name || 'Tất cả'}
+                                                {budget.category?.name || t('budgets.all_categories')}
                                             </span>
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
                                         <p className="font-semibold text-slate-800 dark:text-slate-200">
-                                            {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(budget.amount)}
+                                            {formatCurrency(budget.amount, i18n.language)}
                                         </p>
                                         <p className="text-[10px] text-rose-500 font-medium">
-                                            {t('budgets.spent')}: {new Intl.NumberFormat('vi-VN').format(budget.spent_amount)}đ
+                                            {t('budgets.spent')}: {formatCurrency(budget.spent_amount, i18n.language)}
                                         </p>
                                     </td>
                                     <td className="px-8 py-5">
@@ -145,10 +146,10 @@ const Budgets = () => {
                                         </span>
                                     </td>
                                     <td className="px-8 py-5 text-sm text-slate-500 whitespace-nowrap">
-                                        {new Date(budget.start_date).toLocaleDateString('vi-VN')}
+                                        {new Date(budget.start_date).toLocaleDateString(i18n.language === 'vi' ? 'vi-VN' : (i18n.language === 'ja' ? 'ja-JP' : 'en-US'))}
                                     </td>
                                     <td className="px-8 py-5 text-sm text-slate-500 whitespace-nowrap">
-                                        {budget.end_date ? new Date(budget.end_date).toLocaleDateString('vi-VN') : '--'}
+                                        {budget.end_date ? new Date(budget.end_date).toLocaleDateString(i18n.language === 'vi' ? 'vi-VN' : (i18n.language === 'ja' ? 'ja-JP' : 'en-US')) : '--'}
                                     </td>
                                     <td className="px-8 py-5">
                                         <div className="flex items-center justify-center space-x-3 opacity-0 group-hover:opacity-100 transition-all">
@@ -177,7 +178,7 @@ const Budgets = () => {
                 {budgets.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-20 text-slate-400">
                         <FiTarget className="w-16 h-16 mb-4 opacity-10" />
-                        <p className="font-medium text-lg">{t('common.no_budgets') || 'Chưa có ngân sách nào'}</p>
+                        <p className="font-medium text-lg">{t('common.no_budgets')}</p>
                     </div>
                 )}
             </div>
@@ -185,7 +186,7 @@ const Budgets = () => {
             {/* Add Budget Modal */}
             {isAddModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-[2.5rem] shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('budgets.add_new')}</h2>
                             <button onClick={() => setIsAddModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
@@ -198,7 +199,7 @@ const Budgets = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.category_label')}</label>
                                     <select
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newBudget.category_id}
                                         onChange={(e) => setNewBudget({ ...newBudget, category_id: e.target.value })}
                                     >
@@ -214,7 +215,7 @@ const Budgets = () => {
                                         type="number"
                                         required
                                         min="1"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
                                         placeholder="0"
                                         value={newBudget.amount}
                                         onChange={(e) => setNewBudget({ ...newBudget, amount: e.target.value })}
@@ -223,7 +224,7 @@ const Budgets = () => {
                                 <div className="space-y-2">
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.period_label')}</label>
                                     <select
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newBudget.period}
                                         onChange={(e) => setNewBudget({ ...newBudget, period: e.target.value })}
                                     >
@@ -234,12 +235,12 @@ const Budgets = () => {
                                     </select>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Cảnh báo (%)</label>
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.alert_at')}</label>
                                     <input
                                         type="number"
                                         min="1"
                                         max="100"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newBudget.notify_at_percent}
                                         onChange={(e) => setNewBudget({ ...newBudget, notify_at_percent: e.target.value })}
                                     />
@@ -249,7 +250,7 @@ const Budgets = () => {
                                     <input
                                         type="date"
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newBudget.start_date}
                                         onChange={(e) => setNewBudget({ ...newBudget, start_date: e.target.value })}
                                     />
@@ -258,7 +259,7 @@ const Budgets = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.end_date')}</label>
                                     <input
                                         type="date"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={newBudget.end_date}
                                         onChange={(e) => setNewBudget({ ...newBudget, end_date: e.target.value })}
                                     />
@@ -268,13 +269,13 @@ const Budgets = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('wallets.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('budgets.add_new')}
                                 </button>
@@ -287,7 +288,7 @@ const Budgets = () => {
             {/* Edit Budget Modal */}
             {isEditModalOpen && editingBudget && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-[2.5rem] shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('budgets.edit_budget')}</h2>
                             <button onClick={() => setIsEditModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
@@ -301,7 +302,7 @@ const Budgets = () => {
                                     <input
                                         type="text"
                                         disabled
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 text-slate-400 cursor-not-allowed"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 text-slate-400 cursor-not-allowed"
                                         value={editingBudget.category?.name}
                                     />
                                 </div>
@@ -311,7 +312,7 @@ const Budgets = () => {
                                         type="number"
                                         required
                                         min="1"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
                                         value={editingBudget.amount}
                                         onChange={(e) => setEditingBudget({ ...editingBudget, amount: e.target.value })}
                                     />
@@ -319,7 +320,7 @@ const Budgets = () => {
                                 <div className="space-y-2">
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.period_label')}</label>
                                     <select
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingBudget.period}
                                         onChange={(e) => setEditingBudget({ ...editingBudget, period: e.target.value })}
                                     >
@@ -330,12 +331,12 @@ const Budgets = () => {
                                     </select>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Cảnh báo (%)</label>
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.alert_at')}</label>
                                     <input
                                         type="number"
                                         min="1"
                                         max="100"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingBudget.notify_at_percent}
                                         onChange={(e) => setEditingBudget({ ...editingBudget, notify_at_percent: e.target.value })}
                                     />
@@ -345,7 +346,7 @@ const Budgets = () => {
                                     <input
                                         type="date"
                                         required
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingBudget.start_date?.split('T')[0]}
                                         onChange={(e) => setEditingBudget({ ...editingBudget, start_date: e.target.value })}
                                     />
@@ -354,7 +355,7 @@ const Budgets = () => {
                                     <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.end_date')}</label>
                                     <input
                                         type="date"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
                                         value={editingBudget.end_date?.split('T')[0] || ''}
                                         onChange={(e) => setEditingBudget({ ...editingBudget, end_date: e.target.value })}
                                     />
@@ -364,13 +365,13 @@ const Budgets = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsEditModalOpen(false)}
-                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
                                 >
                                     {t('common.cancel')}
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
                                 >
                                     {t('common.confirm')}
                                 </button>

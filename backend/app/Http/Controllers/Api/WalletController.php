@@ -7,9 +7,28 @@ use App\Models\Wallet;
 use App\Models\Transfer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use OpenApi\Attributes as OA;
 
 class WalletController extends Controller
 {
+    #[OA\Get(
+        path: "/api/wallets",
+        summary: "List all user wallets",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "List of wallets",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "array", items: new OA\Items(type: "object"))
+                    ]
+                )
+            )
+        ]
+    )]
     public function index(Request $request)
     {
         $wallets = $request->user()->wallets()
@@ -23,6 +42,36 @@ class WalletController extends Controller
         ]);
     }
 
+    #[OA\Post(
+        path: "/api/wallets",
+        summary: "Create a new wallet",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "name", type: "string", example: "Savings"),
+                    new OA\Property(property: "type", type: "string", enum: ["cash", "bank", "e_wallet", "credit_card", "other"], example: "bank"),
+                    new OA\Property(property: "balance", type: "number", example: 1000000),
+                    new OA\Property(property: "icon", type: "string", example: "🏦"),
+                    new OA\Property(property: "color", type: "string", example: "#4f46e5")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: "Wallet created",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function store(Request $request)
     {
         $request->validate([
@@ -44,11 +93,32 @@ class WalletController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Tạo ví thành công',
+            'message' => __('wallets.created'),
             'data' => $wallet
         ], 201);
     }
 
+    #[OA\Get(
+        path: "/api/wallets/{id}",
+        summary: "Get wallet details",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Wallet details",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object")
+                    ]
+                )
+            )
+        ]
+    )]
     public function show(Wallet $wallet)
     {
         $this->authorize('view', $wallet);
@@ -65,6 +135,28 @@ class WalletController extends Controller
         ]);
     }
 
+    #[OA\Put(
+        path: "/api/wallets/{id}",
+        summary: "Update wallet",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "name", type: "string", example: "New Name"),
+                    new OA\Property(property: "type", type: "string", enum: ["cash", "bank", "e_wallet", "credit_card", "other"]),
+                    new OA\Property(property: "icon", type: "string"),
+                    new OA\Property(property: "color", type: "string")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Wallet updated")
+        ]
+    )]
     public function update(Request $request, Wallet $wallet)
     {
         $this->authorize('update', $wallet);
@@ -80,11 +172,24 @@ class WalletController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Cập nhật ví thành công',
+            'message' => __('wallets.updated'),
             'data' => $wallet
         ]);
     }
 
+    #[OA\Delete(
+        path: "/api/wallets/{id}",
+        summary: "Delete wallet",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Wallet deleted"),
+            new OA\Response(response: 403, description: "Cannot delete default wallet")
+        ]
+    )]
     public function destroy(Wallet $wallet)
     {
         $this->authorize('delete', $wallet);
@@ -92,14 +197,14 @@ class WalletController extends Controller
         if ($wallet->is_default) {
             return response()->json([
                 'success' => false,
-                'message' => 'Không thể xoá ví mặc định'
+                'message' => __('wallets.cannot_delete_default')
             ], 403);
         }
 
         if ($wallet->transactions()->count() > 0) {
             return response()->json([
                 'success' => false,
-                'message' => 'Không thể xoá ví đã có giao dịch'
+                'message' => __('wallets.cannot_delete_with_transactions')
             ], 400);
         }
 
@@ -107,10 +212,31 @@ class WalletController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Xoá ví thành công'
+            'message' => __('wallets.deleted')
         ]);
     }
 
+    #[OA\Post(
+        path: "/api/wallets/transfer",
+        summary: "Transfer money between wallets",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: "from_wallet_id", type: "integer", example: 1),
+                    new OA\Property(property: "to_wallet_id", type: "integer", example: 2),
+                    new OA\Property(property: "amount", type: "number", example: 50000),
+                    new OA\Property(property: "description", type: "string", example: "Transfer to savings"),
+                    new OA\Property(property: "transfer_date", type: "string", format: "date")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Transfer successful")
+        ]
+    )]
     public function transfer(Request $request)
     {
         $request->validate([
@@ -130,7 +256,7 @@ class WalletController extends Controller
         if ($fromWallet->balance < $request->amount) {
             return response()->json([
                 'success' => false,
-                'message' => 'Số dư ví không đủ'
+                'message' => __('wallets.insufficient_balance')
             ], 400);
         }
 
@@ -150,7 +276,7 @@ class WalletController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Chuyển tiền thành công',
+            'message' => __('wallets.transfer_success'),
             'data' => [
                 'from_wallet' => $fromWallet->fresh(),
                 'to_wallet' => $toWallet->fresh(),
@@ -158,6 +284,26 @@ class WalletController extends Controller
         ]);
     }
 
+    #[OA\Get(
+        path: "/api/wallets/total-balance",
+        summary: "Get total balance across all wallets",
+        security: [["bearerAuth" => []]],
+        tags: ["Wallets"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Total balance",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "success", type: "boolean", example: true),
+                        new OA\Property(property: "data", type: "object", properties: [
+                            new OA\Property(property: "total_balance", type: "number")
+                        ])
+                    ]
+                )
+            )
+        ]
+    )]
     public function getTotalBalance(Request $request)
     {
         $totalBalance = $request->user()->wallets()->sum('balance');

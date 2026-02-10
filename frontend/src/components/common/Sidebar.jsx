@@ -63,7 +63,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             <aside className={`fixed inset-y-0 left-0 w-72 sidebar-bg dark:bg-slate-900 border-r border-slate-100 dark:border-slate-800 z-50 transform ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 transition-transform duration-300 ease-in-out`}>
                 <div className="px-6 mb-10">
                     <Link to="/" className="flex items-center space-x-3 transition-transform">
-                        <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center shadow-lg transition-transform overflow-hidden">
+                        <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center shadow-lg transition-transform overflow-hidden">
                             <img src="/image.png" alt="Logo" className="w-10 h-10 object-contain" />
                         </div>
                         <div>
@@ -89,7 +89,7 @@ const Sidebar = ({ isOpen, onClose }) => {
                                             key={item.path}
                                             to={item.path}
                                             onClick={onClose}
-                                            className={({ isActive }) => `flex items-center space-x-3 px-4 py-4 rounded-2xl transition-all duration-300 group ${isActive
+                                            className={({ isActive }) => `flex items-center space-x-3 px-4 py-4 rounded-xl transition-all duration-300 group ${isActive
                                                 ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 shadow-sm'
                                                 : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-800 dark:hover:text-white'
                                                 }`}

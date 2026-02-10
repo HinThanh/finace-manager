@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiBell, FiUser, FiSearch, FiMenu, FiMoon, FiSun, FiChevronDown, FiGlobe } from 'react-icons/fi';
 
@@ -60,14 +60,14 @@ const Header = ({ onMenuClick }) => {
                     </button>
 
                     {langOpen && (
-                        <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-xl z-50 py-2 animate-fadeIn">
+                        <div className="absolute right-0 mt-2 w-40 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl shadow-xl z-50 py-2 animate-fadeIn">
                             {languages.map((lang) => (
                                 <button
                                     key={lang.code}
                                     onClick={() => changeLanguage(lang.code)}
                                     className={`w-full flex items-center space-x-3 px-4 py-2 text-sm font-bold transition-all ${i18n.language === lang.code
-                                            ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/20'
-                                            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                        ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/20'
+                                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                                         }`}
                                 >
                                     <span>{lang.flag}</span>
@@ -89,15 +89,15 @@ const Header = ({ onMenuClick }) => {
                     <FiBell className="w-6 h-6" />
                 </button>
 
-                <div className="flex items-center space-x-3 pl-4 border-l border-slate-100 dark:border-slate-800">
+                <Link to="/profile" className="flex items-center space-x-3 pl-4 border-l border-slate-100 dark:border-slate-800 hover:opacity-80 transition-opacity">
                     <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                         <FiUser className="text-slate-400 w-6 h-6" />
                     </div>
-                    <div className="flex items-center space-x-2 cursor-pointer group">
+                    <div className="flex items-center space-x-2">
                         <span className="text-sm font-bold text-slate-800 dark:text-white">{user?.name || 'Admin'}</span>
                         <FiChevronDown className="text-slate-400 group-hover:text-primary transition-colors" />
                     </div>
-                </div>
+                </Link>
             </div>
         </header>
     );

@@ -15,6 +15,7 @@ import Budgets from './pages/Budgets/Budgets';
 import Reminders from './pages/Reminders/Reminders';
 import Profile from './pages/Profile/Profile';
 import Statistics from './pages/Statistics/Statistics';
+import AdminDashboard from './pages/Admin/AdminDashboard';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
@@ -86,6 +87,11 @@ const AppContent = () => {
                 <Route path="/profile" element={
                     <ProtectedRoute>
                         <Profile />
+                    </ProtectedRoute>
+                } />
+                <Route path="/admin" element={
+                    <ProtectedRoute>
+                        <AdminDashboard />
                     </ProtectedRoute>
                 } />
 

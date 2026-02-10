@@ -38,7 +38,10 @@
         "actions": "操作",
         "save_changes": "変更を保存",
         "welcome_back": "おかえりなさい！",
-        "error_occurred": "エラーが発生しました。もう一度お試しください"
+        "error_occurred": "エラーが発生しました。もう一度お試しください",
+        "all": "すべて",
+        "default": "デフォルト",
+        "no_data": "データなし"
     },
     "auth": {
         "login_title": "こんにちは！",
@@ -86,7 +89,15 @@
         "achievement_rate": "達成率",
         "self_con_saving": "自律建設貯金",
         "no_new_notifications": "新しい通知はありません",
-        "error_loading_dashboard": "Dashboardデータを読み込めませんでした"
+        "error_loading_dashboard": "Dashboardデータを読み込めませんでした",
+        "hello": "こんにちは、",
+        "welcome_back_subtitle": "家計管理へようこそ",
+        "day": "日",
+        "week": "週",
+        "month": "月",
+        "stable": "安定",
+        "encouragement": "順調ですね！",
+        "smart_tips": "スマートヒント"
     },
     "transactions": {
         "error_loading_tx": "取引履歴を読み込めませんでした",
@@ -113,13 +124,16 @@
         "cancel": "キャンセル",
         "save": "保存",
         "confirm": "確認",
-        "add": "追加"
+        "add": "追加",
+        "all_types": "すべてのタイプ",
+        "all_categories": "すべてのカテゴリ"
     },
     "statistics": {
         "error_loading": "統計データを読み込めませんでした",
         "monthly_trend": "収支傾向",
         "category_share": "カテゴリ別配分",
-        "top_categories": "上位カテゴリ"
+        "top_categories": "上位カテゴリ",
+        "month_label": "{{month}}月"
     },
     "wallets": {
         "title": "マイウォレット",
@@ -167,7 +181,8 @@
         "icon_label": "アイコン",
         "color_label": "カラー",
         "confirm_delete": "このカテゴリを削除してもよろしいですか？",
-        "error_loading": "カテゴリリストを読み込めませんでした"
+        "error_loading": "カテゴリリストを読み込めませんでした",
+        "name_placeholder": "カテゴリ名..."
     },
     "budgets": {
         "title": "予算設定",
@@ -191,7 +206,9 @@
         "yearly": "毎年",
         "spent": "使用済み",
         "remaining": "残り",
-        "limit": "上限"
+        "limit": "上限",
+        "all_categories": "すべて",
+        "alert_at": "アラート設定 (%)"
     },
     "reminders": {
         "title": "リマインダー・定額サービス",
@@ -202,5 +219,27 @@
         "mark_paid": "支払い済みとしてマーク",
         "error_loading": "リマインダーを読み込めませんでした",
         "mark_success": "完了としてマークしました"
+    },
+    "export": {
+        "success": "ファイルのエクスポートに成功しました！",
+        "error": "ファイルをエクスポートできませんでした"
+    },
+    "import": {
+        "title": "データのインポート",
+        "select_file": "Excelファイルを選択 (.xlsx)",
+        "importing": "インポート中...",
+        "success": "データのインポートに成功しました！",
+        "error": "データをインポートできませんでした",
+        "template_note": "ファイルには次の列が必要です：日付、タイプ、カテゴリ、ウォレット、金額、メモ"
+    },
+    "backup": {
+        "title": "バックアップ＆復元",
+        "export_data": "データをバックアップ",
+        "import_data": "データを復元",
+        "export_success": "バックアップに成功しました！",
+        "import_success": "復元に成功しました！",
+        "export_error": "バックアップに失敗しました",
+        "import_error": "復元に失敗しました",
+        "confirm_restore": "現在のデータが上書きされます。よろしいですか？"
     }
 }
