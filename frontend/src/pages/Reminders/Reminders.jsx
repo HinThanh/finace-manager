@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { FiPlus, FiClock, FiCheckCircle, FiBell } from 'react-icons/fi';
 import api from '../../services/api';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const Reminders = () => {
+    const { t } = useTranslation();
     const [reminders, setReminders] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -16,7 +18,7 @@ const Reminders = () => {
             const response = await api.get('/reminders');
             setReminders(response.data.data);
         } catch (error) {
-            toast.error('Không thể tải nhắc nhở');
+            toast.error(t('reminders.error_loading'));
         } finally {
             setLoading(false);
         }
@@ -25,10 +27,10 @@ const Reminders = () => {
     const markAsComplete = async (id) => {
         try {
             await api.post(`/reminders/${id}/complete`);
-            toast.success('Đã đánh dấu hoàn thành');
+            toast.success(t('reminders.mark_success'));
             fetchReminders();
         } catch (error) {
-            toast.error('Có lỗi xảy ra');
+            toast.error(error.response?.data?.message || t('common.error_occurred'));
         }
     };
 
@@ -38,12 +40,12 @@ const Reminders = () => {
         <div className="space-y-8 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-950 dark:text-white tracking-tight">Lời nhắc & Đăng ký</h1>
-                    <p className="text-slate-500 dark:text-slate-400 mt-1">Quản lý các hóa đơn và nhắc nhở định kỳ</p>
+                    <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('reminders.title')}</h1>
+                    <p className="text-slate-500 dark:text-slate-400 mt-1">{t('reminders.subtitle')}</p>
                 </div>
-                <button className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-bold rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all">
+                <button className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all">
                     <FiPlus className="w-5 h-5" />
-                    <span>Thêm nhắc nhở</span>
+                    <span>{t('reminders.add_new')}</span>
                 </button>
             </div>
 
@@ -58,27 +60,27 @@ const Reminders = () => {
                                     {!reminder.is_active ? <FiCheckCircle /> : <FiClock />}
                                 </div>
                                 {isOverdue && reminder.is_active && (
-                                    <span className="px-3 py-1 bg-rose-50 text-rose-500 rounded-full text-[10px] font-black uppercase tracking-wider">Quá hạn</span>
+                                    <span className="px-3 py-1 bg-rose-50 text-rose-500 rounded-full text-[10px] font-semibold uppercase tracking-wider">{t('reminders.overdue')}</span>
                                 )}
                             </div>
 
                             <div className="space-y-6">
                                 <div>
-                                    <h3 className="text-xl font-black text-slate-950 dark:text-white mb-1">{reminder.title}</h3>
-                                    <p className="text-2xl font-black text-primary tracking-tight">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(reminder.amount)}</p>
+                                    <h3 className="text-xl font-semibold text-slate-950 dark:text-white mb-1">{reminder.title}</h3>
+                                    <p className="text-2xl font-semibold text-primary tracking-tight">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(reminder.amount)}</p>
                                 </div>
 
-                                <div className="flex items-center space-x-3 text-slate-500 font-bold text-sm bg-white dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80">
+                                <div className="flex items-center space-x-3 text-slate-500 font-medium text-sm bg-white dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80">
                                     <FiBell className="text-primary" />
-                                    <span>Hạn chót: {new Date(reminder.next_reminder_date).toLocaleDateString('vi-VN')}</span>
+                                    <span>{t('reminders.deadline')}: {new Date(reminder.next_reminder_date).toLocaleDateString('vi-VN')}</span>
                                 </div>
 
                                 {reminder.is_active && (
                                     <button
                                         onClick={() => markAsComplete(reminder.id)}
-                                        className="w-full py-4 bg-slate-900 dark:bg-slate-800 text-white font-black rounded-2xl hover:bg-primary transition-all shadow-lg hover:shadow-primary/30"
+                                        className="w-full py-4 bg-slate-900 dark:bg-slate-800 text-white font-semibold rounded-2xl hover:bg-primary transition-all shadow-lg hover:shadow-primary/30"
                                     >
-                                        Đã thanh toán
+                                        {t('reminders.mark_paid')}
                                     </button>
                                 )}
                             </div>

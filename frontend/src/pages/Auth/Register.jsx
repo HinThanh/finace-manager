@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-toastify';
 import { FiMail, FiLock, FiUser, FiEye, FiEyeOff } from 'react-icons/fi';
+import { useTranslation } from 'react-i18next';
 
 const Register = () => {
+    const { t } = useTranslation();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -23,7 +25,7 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (formData.password !== formData.password_confirmation) {
-            toast.error('Mật khẩu xác nhận không khớp');
+            toast.error(t('auth.password_mismatch'));
             return;
         }
 
@@ -31,7 +33,7 @@ const Register = () => {
         const result = await register(formData);
 
         if (result.success) {
-            toast.success('Đăng ký tài khoản thành công!');
+            toast.success(t('auth.register_success'));
             navigate('/');
         } else {
             toast.error(result.message);
@@ -46,13 +48,13 @@ const Register = () => {
                 <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
                     <div className="p-8">
                         <div className="text-center mb-8">
-                            <h1 className="text-4xl font-bold gradient-text mb-2">Bắt đầu!</h1>
-                            <p className="text-slate-500 dark:text-slate-400">Tạo tài khoản để quản lý tài chính thông minh</p>
+                            <h1 className="text-4xl font-bold gradient-text mb-2">{t('auth.register_title')}</h1>
+                            <p className="text-slate-500 dark:text-slate-400">{t('auth.register_subtitle')}</p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-5">
                             <div className="space-y-1.5">
-                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Họ và tên</label>
+                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">{t('auth.name')}</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
                                         <FiUser className="w-5 h-5" />
@@ -70,7 +72,7 @@ const Register = () => {
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Email</label>
+                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">{t('auth.email')}</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
                                         <FiMail className="w-5 h-5" />
@@ -88,7 +90,7 @@ const Register = () => {
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Mật khẩu</label>
+                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">{t('auth.password')}</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
                                         <FiLock className="w-5 h-5" />
@@ -113,7 +115,7 @@ const Register = () => {
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Xác nhận mật khẩu</label>
+                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">{t('auth.confirm_password')}</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
                                         <FiLock className="w-5 h-5" />
@@ -138,15 +140,15 @@ const Register = () => {
                                 {isLoading ? (
                                     <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                                 ) : (
-                                    <span>Đăng ký</span>
+                                    <span>{t('auth.register_button')}</span>
                                 )}
                             </button>
                         </form>
 
                         <div className="mt-8 text-center">
                             <p className="text-slate-600 dark:text-slate-400">
-                                Đã có tài khoản?{' '}
-                                <Link to="/login" className="text-primary hover:text-primary-dark font-bold underline transition-colors">Đăng nhập</Link>
+                                {t('auth.has_account')}{' '}
+                                <Link to="/login" className="text-primary hover:text-primary-dark font-bold underline transition-colors">{t('auth.login_now')}</Link>
                             </p>
                         </div>
                     </div>

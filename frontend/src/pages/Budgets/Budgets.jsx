@@ -1,93 +1,384 @@
 import React, { useState, useEffect } from 'react';
-import { FiPlus, FiTarget, FiAlertCircle } from 'react-icons/fi';
+import { FiPlus, FiTarget, FiAlertCircle, FiEdit2, FiTrash2, FiX } from 'react-icons/fi';
 import api from '../../services/api';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const Budgets = () => {
+    const { t } = useTranslation();
     const [budgets, setBudgets] = useState([]);
+    const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    // Modal states
+    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [newBudget, setNewBudget] = useState({
+        category_id: '',
+        amount: '',
+        period: 'monthly',
+        start_date: new Date().toISOString().split('T')[0],
+        end_date: '',
+        notify_at_percent: 80
+    });
+    const [editingBudget, setEditingBudget] = useState(null);
+
     useEffect(() => {
-        fetchBudgets();
+        fetchData();
     }, []);
 
-    const fetchBudgets = async () => {
+    const fetchData = async () => {
+        setLoading(true);
         try {
-            const response = await api.get('/budgets');
-            setBudgets(response.data.data);
+            const [budgetRes, catRes] = await Promise.all([
+                api.get('/budgets'),
+                api.get('/categories')
+            ]);
+            setBudgets(budgetRes.data.data);
+            setCategories(catRes.data.data);
         } catch (error) {
-            toast.error('Không thể tải danh sách ngân sách');
+            toast.error(t('budgets.error_loading') || 'Không thể tải danh sách ngân sách');
         } finally {
             setLoading(false);
         }
     };
 
-    if (loading) return <div className="flex items-center justify-center h-96"><div className="spinner"></div></div>;
+    const handleAddBudget = async (e) => {
+        e.preventDefault();
+        try {
+            await api.post('/budgets', newBudget);
+            toast.success(t('budgets.add_success'));
+            setIsAddModalOpen(false);
+            setNewBudget({
+                category_id: '',
+                amount: '',
+                period: 'monthly',
+                start_date: new Date().toISOString().split('T')[0],
+                end_date: '',
+                notify_at_percent: 80
+            });
+            fetchData();
+        } catch (error) {
+            toast.error(error.response?.data?.message || t('common.error_occurred'));
+        }
+    };
+
+    const handleUpdateBudget = async (e) => {
+        e.preventDefault();
+        try {
+            await api.put(`/budgets/${editingBudget.id}`, editingBudget);
+            toast.success(t('budgets.update_success'));
+            setIsEditModalOpen(false);
+            setEditingBudget(null);
+            fetchData();
+        } catch (error) {
+            toast.error(error.response?.data?.message || t('common.error_occurred'));
+        }
+    };
+
+    const handleDelete = async (id) => {
+        if (!window.confirm(t('budgets.confirm_delete'))) return;
+        try {
+            await api.delete(`/budgets/${id}`);
+            toast.success(t('budgets.delete_success'));
+            fetchData();
+        } catch (error) {
+            toast.error(t('common.error_occurred'));
+        }
+    };
+
+    if (loading && budgets.length === 0) return <div className="flex items-center justify-center h-96"><div className="spinner"></div></div>;
 
     return (
         <div className="space-y-8 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-950 dark:text-white tracking-tight">Kế hoạch ngân sách</h1>
-                    <p className="text-slate-500 dark:text-slate-400 mt-1">Đừng để chi tiêu vượt quá giới hạn</p>
+                    <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('budgets.title')}</h1>
+                    <p className="text-slate-500 dark:text-slate-400 mt-1">{t('budgets.subtitle')}</p>
                 </div>
-                <button className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-bold rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all">
+                <button
+                    onClick={() => setIsAddModalOpen(true)}
+                    className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                >
                     <FiPlus className="w-5 h-5" />
-                    <span>Đặt ngân sách</span>
+                    <span>{t('budgets.add_new')}</span>
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {budgets.map((budget) => {
-                    const percent = parseFloat(budget.spent_percent) || 0;
-                    const isWarning = percent > 80;
-
-                    return (
-                        <div key={budget.id} className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200 dark:border-slate-800 border-none!">
-                            <div className="flex items-center justify-between mb-8">
-                                <div className="flex items-center space-x-4">
-                                    <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl">
-                                        <FiTarget />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-black text-slate-950 dark:text-white">{budget.category?.name || 'Tất cả'}</h3>
-                                        <p className="text-sm font-bold text-slate-500 uppercase">Tháng {new Date().getMonth() + 1}</p>
-                                    </div>
-                                </div>
-                                {isWarning && (
-                                    <div className="flex items-center space-x-2 px-4 py-2 bg-rose-50 dark:bg-rose-900/20 text-rose-500 rounded-xl animate-pulse">
-                                        <FiAlertCircle />
-                                        <span className="text-xs font-black uppercase">Cảnh báo</span>
-                                    </div>
-                                )}
-                            </div>
-
-                            <div className="space-y-4">
-                                <div className="flex justify-between text-sm font-bold">
-                                    <span className="text-slate-500">Đã chi {percent.toFixed(1)}%</span>
-                                    <span className="text-slate-950 dark:text-white">Giới hạn: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(budget.amount)}</span>
-                                </div>
-                                <div className="h-4 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                    <div
-                                        className={`h-full transition-all duration-1000 ease-out rounded-full ${isWarning ? 'bg-rose-500' : 'bg-primary'}`}
-                                        style={{ width: `${percent}%` }}
-                                    ></div>
-                                </div>
-                                <div className="flex justify-between items-end pt-2">
-                                    <div>
-                                        <p className="text-xs font-bold text-slate-400 uppercase mb-1">Đã dùng</p>
-                                        <p className="text-xl font-black text-rose-500">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(budget.spent_amount)}</p>
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-xs font-bold text-slate-400 uppercase mb-1">Còn lại</p>
-                                        <p className="text-xl font-black text-emerald-500">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(budget.amount - budget.spent_amount)}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    );
-                })}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                        <thead>
+                            <tr className="bg-slate-900 text-white">
+                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.category_label')}</th>
+                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.amount_label')}</th>
+                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.period_label')}</th>
+                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.start_date')}</th>
+                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.end_date')}</th>
+                                <th className="px-8 py-5 font-medium text-sm tracking-wider text-center">{t('budgets.actions')}</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-50 dark:divide-slate-800">
+                            {budgets.map((budget) => (
+                                <tr key={budget.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all group">
+                                    <td className="px-8 py-5">
+                                        <div className="flex items-center space-x-3">
+                                            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl">
+                                                <FiTarget />
+                                            </div>
+                                            <span className="font-medium text-slate-800 dark:text-slate-200">
+                                                {budget.category?.name || 'Tất cả'}
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td className="px-8 py-5">
+                                        <p className="font-semibold text-slate-800 dark:text-slate-200">
+                                            {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(budget.amount)}
+                                        </p>
+                                        <p className="text-[10px] text-rose-500 font-medium">
+                                            {t('budgets.spent')}: {new Intl.NumberFormat('vi-VN').format(budget.spent_amount)}đ
+                                        </p>
+                                    </td>
+                                    <td className="px-8 py-5">
+                                        <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs font-semibold uppercase tracking-wider">
+                                            {t(`budgets.${budget.period}`)}
+                                        </span>
+                                    </td>
+                                    <td className="px-8 py-5 text-sm text-slate-500 whitespace-nowrap">
+                                        {new Date(budget.start_date).toLocaleDateString('vi-VN')}
+                                    </td>
+                                    <td className="px-8 py-5 text-sm text-slate-500 whitespace-nowrap">
+                                        {budget.end_date ? new Date(budget.end_date).toLocaleDateString('vi-VN') : '--'}
+                                    </td>
+                                    <td className="px-8 py-5">
+                                        <div className="flex items-center justify-center space-x-3 opacity-0 group-hover:opacity-100 transition-all">
+                                            <button
+                                                onClick={() => {
+                                                    setEditingBudget(budget);
+                                                    setIsEditModalOpen(true);
+                                                }}
+                                                className="p-2 text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all"
+                                            >
+                                                <FiEdit2 className="w-5 h-5" />
+                                            </button>
+                                            <button
+                                                onClick={() => handleDelete(budget.id)}
+                                                className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-xl transition-all"
+                                            >
+                                                <FiTrash2 className="w-5 h-5" />
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                {budgets.length === 0 && (
+                    <div className="flex flex-col items-center justify-center py-20 text-slate-400">
+                        <FiTarget className="w-16 h-16 mb-4 opacity-10" />
+                        <p className="font-medium text-lg">{t('common.no_budgets') || 'Chưa có ngân sách nào'}</p>
+                    </div>
+                )}
             </div>
+
+            {/* Add Budget Modal */}
+            {isAddModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-[2.5rem] shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                        <div className="flex justify-between items-center mb-8">
+                            <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('budgets.add_new')}</h2>
+                            <button onClick={() => setIsAddModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                                <FiX className="w-6 h-6 text-slate-400" />
+                            </button>
+                        </div>
+                        <form onSubmit={handleAddBudget} className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.category_label')}</label>
+                                    <select
+                                        required
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={newBudget.category_id}
+                                        onChange={(e) => setNewBudget({ ...newBudget, category_id: e.target.value })}
+                                    >
+                                        <option value="">{t('transactions.select_category')}</option>
+                                        {categories.filter(c => c.type === 'expense').map(c => (
+                                            <option key={c.id} value={c.id}>{c.name}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.amount_label')}</label>
+                                    <input
+                                        type="number"
+                                        required
+                                        min="1"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
+                                        placeholder="0"
+                                        value={newBudget.amount}
+                                        onChange={(e) => setNewBudget({ ...newBudget, amount: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.period_label')}</label>
+                                    <select
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={newBudget.period}
+                                        onChange={(e) => setNewBudget({ ...newBudget, period: e.target.value })}
+                                    >
+                                        <option value="daily">{t('budgets.daily')}</option>
+                                        <option value="weekly">{t('budgets.weekly')}</option>
+                                        <option value="monthly">{t('budgets.monthly')}</option>
+                                        <option value="yearly">{t('budgets.yearly')}</option>
+                                    </select>
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Cảnh báo (%)</label>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        max="100"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={newBudget.notify_at_percent}
+                                        onChange={(e) => setNewBudget({ ...newBudget, notify_at_percent: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.start_date')}</label>
+                                    <input
+                                        type="date"
+                                        required
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={newBudget.start_date}
+                                        onChange={(e) => setNewBudget({ ...newBudget, start_date: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.end_date')}</label>
+                                    <input
+                                        type="date"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={newBudget.end_date}
+                                        onChange={(e) => setNewBudget({ ...newBudget, end_date: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                            <div className="flex gap-4 pt-4">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsAddModalOpen(false)}
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                >
+                                    {t('wallets.cancel')}
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                >
+                                    {t('budgets.add_new')}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Edit Budget Modal */}
+            {isEditModalOpen && editingBudget && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-[2.5rem] shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                        <div className="flex justify-between items-center mb-8">
+                            <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('budgets.edit_budget')}</h2>
+                            <button onClick={() => setIsEditModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                                <FiX className="w-6 h-6 text-slate-400" />
+                            </button>
+                        </div>
+                        <form onSubmit={handleUpdateBudget} className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-2 md:col-span-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.category_label')}</label>
+                                    <input
+                                        type="text"
+                                        disabled
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 text-slate-400 cursor-not-allowed"
+                                        value={editingBudget.category?.name}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.amount_label')}</label>
+                                    <input
+                                        type="number"
+                                        required
+                                        min="1"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white font-semibold text-lg"
+                                        value={editingBudget.amount}
+                                        onChange={(e) => setEditingBudget({ ...editingBudget, amount: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.period_label')}</label>
+                                    <select
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={editingBudget.period}
+                                        onChange={(e) => setEditingBudget({ ...editingBudget, period: e.target.value })}
+                                    >
+                                        <option value="daily">{t('budgets.daily')}</option>
+                                        <option value="weekly">{t('budgets.weekly')}</option>
+                                        <option value="monthly">{t('budgets.monthly')}</option>
+                                        <option value="yearly">{t('budgets.yearly')}</option>
+                                    </select>
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Cảnh báo (%)</label>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        max="100"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={editingBudget.notify_at_percent}
+                                        onChange={(e) => setEditingBudget({ ...editingBudget, notify_at_percent: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.start_date')}</label>
+                                    <input
+                                        type="date"
+                                        required
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={editingBudget.start_date?.split('T')[0]}
+                                        onChange={(e) => setEditingBudget({ ...editingBudget, start_date: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{t('budgets.end_date')}</label>
+                                    <input
+                                        type="date"
+                                        className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary/20 transition-all text-slate-800 dark:text-white"
+                                        value={editingBudget.end_date?.split('T')[0] || ''}
+                                        onChange={(e) => setEditingBudget({ ...editingBudget, end_date: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                            <div className="flex gap-4 pt-4">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsEditModalOpen(false)}
+                                    className="flex-1 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                                >
+                                    {t('common.cancel')}
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="flex-1 py-4 bg-primary text-white font-medium rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transition-all"
+                                >
+                                    {t('common.confirm')}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

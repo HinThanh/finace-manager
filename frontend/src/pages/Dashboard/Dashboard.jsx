@@ -87,7 +87,10 @@ const Dashboard = () => {
                 borderColor: '#10b981',
                 backgroundColor: 'rgba(16, 185, 129, 0.1)',
                 fill: true,
-                tension: 0,
+                tension: 0.4,
+                pointBackgroundColor: '#10b981',
+                pointBorderColor: '#fff',
+                pointHoverRadius: 6,
             },
             {
                 label: t('common.expense'),
@@ -95,7 +98,10 @@ const Dashboard = () => {
                 borderColor: '#ef4444',
                 backgroundColor: 'rgba(239, 68, 68, 0.1)',
                 fill: true,
-                tension: 0,
+                tension: 0.4,
+                pointBackgroundColor: '#ef4444',
+                pointBorderColor: '#fff',
+                pointHoverRadius: 6,
             }
         ]
     };
@@ -103,98 +109,132 @@ const Dashboard = () => {
     if (loading) return <div className="flex items-center justify-center h-full sm:h-96"><div className="spinner"></div></div>;
 
     return (
-        <div className="space-y-10 animate-fadeIn p-2 sm:p-4">
-            {/* Overview Section */}
-            <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-800 dark:text-white">{t('common.summary')}</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <SummaryCard
-                        title={t('common.total_income')}
-                        amount={summary?.total_income || 0}
-                        bgColor="bg-emerald-accent"
-                        textColor="text-slate-800"
-                    />
-                    <SummaryCard
-                        title={t('common.total_expense')}
-                        amount={summary?.total_expense || 0}
-                        bgColor="bg-rose-accent"
-                        textColor="text-slate-800"
-                    />
-                    <SummaryCard
-                        title={t('common.total_balance')}
-                        amount={summary?.balance || 0}
-                        bgColor="bg-indigo-accent"
-                        textColor="text-slate-800"
-                    />
+        <div className="space-y-12 animate-fadeIn p-2 sm:p-4">
+            {/* Header with Welcome */}
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-4xl font-semibold text-slate-800 dark:text-white tracking-tight italic">
+                        Hello, <span className="text-blue-600">Đài Đỗ Anh</span>
+                    </h1>
+                    <p className="text-slate-500 font-normal mt-1 uppercase tracking-widest text-xs">Welcome back to your financial control</p>
                 </div>
-            </section>
+                <div className="hidden sm:flex p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <button className="px-4 py-2 bg-white dark:bg-slate-800 shadow-sm rounded-xl text-sm font-medium text-slate-800 dark:text-white">Day</button>
+                    <button className="px-4 py-2 rounded-xl text-sm font-medium text-slate-500">Week</button>
+                    <button className="px-4 py-2 rounded-xl text-sm font-medium text-slate-500">Month</button>
+                </div>
+            </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                {/* Savings Progress */}
-                <section className="space-y-6">
-                    <h2 className="text-2xl font-black text-slate-800 dark:text-white">{t('common.savings_progress')}</h2>
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 space-y-6">
-                        <ProgressItem label={`${t('dashboard.achievement_rate')} 16.67%`} percent={16.67} />
-                        <ProgressItem label={`${t('dashboard.achievement_rate')} 50%`} percent={50} />
-                        <div className="space-y-2">
-                            <p className="text-slate-400 text-sm font-bold">{t('dashboard.self_con_saving')}</p>
-                            <ProgressItem label={`${t('dashboard.achievement_rate')} 28.57%`} percent={28.57} />
+            {/* Overview Section */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <SummaryCard
+                    title={t('common.total_income')}
+                    amount={summary?.total_income || 0}
+                    icon={FiArrowUpRight}
+                    color="from-emerald-400 to-emerald-600"
+                    trend="+12%"
+                />
+                <SummaryCard
+                    title={t('common.total_expense')}
+                    amount={summary?.total_expense || 0}
+                    icon={FiArrowDownLeft}
+                    color="from-rose-400 to-rose-600"
+                    trend="+5%"
+                />
+                <SummaryCard
+                    title={t('common.total_balance')}
+                    amount={summary?.balance || 0}
+                    icon={FiActivity}
+                    color="from-blue-400 to-blue-600"
+                    trend="Stable"
+                />
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                {/* Income/Expense Graph */}
+                <section className="lg:col-span-2 space-y-6">
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('common.recent_graph')}</h2>
+                        <Link to="/statistics" className="text-blue-500 text-sm font-medium hover:underline underline-offset-4 flex items-center gap-1">
+                            {t('common.view_all')} <FiChevronRight />
+                        </Link>
+                    </div>
+                    <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                        <div className="h-80 w-full">
+                            <Line
+                                data={lineData}
+                                options={{
+                                    maintainAspectRatio: false,
+                                    plugins: { legend: { display: false } },
+                                    scales: {
+                                        y: { grid: { borderDash: [5, 5], color: isDark ? '#1e293b' : '#f1f5f9' }, ticks: { callback: (val) => '¥' + val.toLocaleString(), color: isDark ? '#64748b' : '#94a3b8', font: { weight: 'bold' } } },
+                                        x: { grid: { display: false }, ticks: { color: isDark ? '#64748b' : '#94a3b8', font: { weight: 'bold' } } }
+                                    }
+                                }}
+                            />
                         </div>
                     </div>
                 </section>
 
-                {/* Budget Alerts */}
-                <section className="space-y-6">
-                    <h2 className="text-2xl font-black text-slate-800 dark:text-white">{t('common.budget_alerts')}</h2>
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center min-h-[200px] text-slate-400">
-                        <FiBell className="w-12 h-12 mb-4 opacity-20" />
-                        <p className="font-bold">{t('dashboard.no_new_notifications')}</p>
-                    </div>
-                </section>
-            </div>
+                <div className="space-y-10">
+                    {/* Savings Progress */}
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('common.savings_progress')}</h2>
+                        <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none space-y-6">
+                            <ProgressItem label="Macbook M3 Max" percent={45} color="bg-blue-500" />
+                            <ProgressItem label="Travel Japan" percent={80} color="bg-emerald-500" />
+                            <ProgressItem label="Emergency Fund" percent={20} color="bg-rose-500" />
+                        </div>
+                    </section>
 
-            {/* Income/Expense Graph */}
-            <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-800 dark:text-white">{t('common.recent_graph')}</h2>
-                <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800">
-                    <div className="h-80 w-full">
-                        <Line
-                            data={lineData}
-                            options={{
-                                maintainAspectRatio: false,
-                                plugins: { legend: { display: true, position: 'bottom', align: 'end', labels: { boxWidth: 20, font: { weight: 'bold' } } } },
-                                scales: {
-                                    y: { grid: { borderDash: [5, 5] }, ticks: { callback: (val) => '¥' + val.toLocaleString() } },
-                                    x: { grid: { display: false } }
-                                }
-                            }}
-                        />
-                    </div>
+                    {/* Budget Alerts */}
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('common.budget_alerts')}</h2>
+                        <div className="bg-linear-to-br from-slate-900 to-slate-800 p-8 rounded-[2.5rem] flex flex-col items-center justify-center min-h-[200px] text-white relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl group-hover:bg-blue-500/30 transition-all"></div>
+                            <FiBell className="w-12 h-12 mb-4 text-blue-400 animate-bounce" />
+                            <p className="font-normal text-center">{t('dashboard.no_new_notifications')}</p>
+                            <p className="text-[10px] text-slate-400 mt-2 uppercase tracking-widest">You are doing great!</p>
+                        </div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </div>
     );
 };
 
-const SummaryCard = ({ title, amount, bgColor, textColor }) => (
-    <div className={`${bgColor} p-6 rounded-2xl flex items-center justify-between`}>
-        <span className={`text-lg font-bold ${textColor}`}>{title}</span>
-        <span className={`text-2xl font-black ${textColor}`}>
-            ¥{new Intl.NumberFormat('ja-JP').format(amount)}
-        </span>
+const SummaryCard = ({ title, amount, icon: Icon, color, trend }) => (
+    <div className="relative group overflow-hidden bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none hover:border-blue-500/30 transition-all cursor-default">
+        <div className="absolute -right-4 -top-4 w-24 h-24 bg-linear-to-br opacity-5 rounded-full blur-2xl group-hover:opacity-10 transition-opacity"></div>
+        <div className="relative z-10 flex flex-col space-y-4">
+            <div className="flex items-center justify-between">
+                <div className={`p-4 rounded-2xl bg-linear-to-br ${color} text-white shadow-lg shadow-current/20 group-hover:scale-110 transition-transform`}>
+                    <Icon className="w-6 h-6" />
+                </div>
+                <span className="text-[10px] font-medium uppercase text-slate-400 tracking-widest">{trend}</span>
+            </div>
+            <div>
+                <p className="text-sm font-medium text-slate-400 uppercase tracking-widest mb-1">{title}</p>
+                <h4 className="text-3xl font-semibold text-slate-800 dark:text-white flex items-baseline gap-1">
+                    <span className="text-lg opacity-40">¥</span>
+                    {new Intl.NumberFormat('ja-JP').format(amount)}
+                </h4>
+            </div>
+        </div>
     </div>
 );
 
-const ProgressItem = ({ label, percent }) => (
-    <div className="space-y-2">
-        <div className="h-10 w-full bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden relative">
+const ProgressItem = ({ label, percent, color }) => (
+    <div className="space-y-3">
+        <div className="flex justify-between items-end">
+            <span className="text-sm font-normal text-slate-700 dark:text-slate-300">{label}</span>
+            <span className="text-xs font-medium text-slate-400">{percent}%</span>
+        </div>
+        <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
-                className="h-full bg-blue-400 transition-all duration-1000"
+                className={`h-full ${color} rounded-full transition-all duration-1000 ease-out`}
                 style={{ width: `${percent}%` }}
             ></div>
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-white drop-shadow-sm">
-                {label}
-            </span>
         </div>
     </div>
 );

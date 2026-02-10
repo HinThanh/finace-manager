@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-toastify';
 import { FiMail, FiLock, FiUser, FiEye, FiEyeOff } from 'react-icons/fi';
+import { useTranslation } from 'react-i18next';
 
 const Login = () => {
+    const { t } = useTranslation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -19,7 +21,7 @@ const Login = () => {
         const result = await login(email, password);
 
         if (result.success) {
-            toast.success('Chào mừng quay trở lại!');
+            toast.success(t('common.welcome_back'));
             navigate('/');
         } else {
             toast.error(result.message);
@@ -34,13 +36,13 @@ const Login = () => {
                 <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
                     <div className="p-8">
                         <div className="text-center mb-10">
-                            <h1 className="text-4xl font-bold gradient-text mb-2">Xin chào!</h1>
-                            <p className="text-slate-500 dark:text-slate-400">Đăng nhập để quản lý chi tiêu của bạn</p>
+                            <h1 className="text-4xl font-bold gradient-text mb-2">{t('auth.login_title')}</h1>
+                            <p className="text-slate-500 dark:text-slate-400">{t('auth.login_subtitle')}</p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div className="space-y-2">
-                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Email</label>
+                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">{t('auth.email')}</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
                                         <FiMail className="w-5 h-5" />
@@ -57,7 +59,7 @@ const Login = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Mật khẩu</label>
+                                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">{t('auth.password')}</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
                                         <FiLock className="w-5 h-5" />
@@ -83,9 +85,9 @@ const Login = () => {
                             <div className="flex items-center justify-between text-sm">
                                 <label className="flex items-center space-x-2 cursor-pointer group">
                                     <input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" />
-                                    <span className="text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200 transition-colors">Ghi nhớ tôi</span>
+                                    <span className="text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200 transition-colors">{t('auth.remember_me')}</span>
                                 </label>
-                                <Link to="#" className="text-primary hover:text-primary-dark font-medium transition-colors">Quên mật khẩu?</Link>
+                                <Link to="#" className="text-primary hover:text-primary-dark font-medium transition-colors">{t('auth.forgot_password')}</Link>
                             </div>
 
                             <button
@@ -96,15 +98,15 @@ const Login = () => {
                                 {isLoading ? (
                                     <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                                 ) : (
-                                    <span>Đăng nhập</span>
+                                    <span>{t('auth.login_button')}</span>
                                 )}
                             </button>
                         </form>
 
                         <div className="mt-8 text-center">
                             <p className="text-slate-600 dark:text-slate-400">
-                                Chưa có tài khoản?{' '}
-                                <Link to="/register" className="text-primary hover:text-primary-dark font-bold underline transition-colors">Đăng ký ngay</Link>
+                                {t('auth.no_account')}{' '}
+                                <Link to="/register" className="text-primary hover:text-primary-dark font-bold underline transition-colors">{t('auth.register_now')}</Link>
                             </p>
                         </div>
                     </div>

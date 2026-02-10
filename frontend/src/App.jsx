@@ -14,6 +14,7 @@ import Wallets from './pages/Wallets/Wallets';
 import Budgets from './pages/Budgets/Budgets';
 import Reminders from './pages/Reminders/Reminders';
 import Profile from './pages/Profile/Profile';
+import Statistics from './pages/Statistics/Statistics';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
@@ -60,6 +61,11 @@ const AppContent = () => {
                 <Route path="/categories" element={
                     <ProtectedRoute>
                         <Categories />
+                    </ProtectedRoute>
+                } />
+                <Route path="/statistics" element={
+                    <ProtectedRoute>
+                        <Statistics />
                     </ProtectedRoute>
                 } />
                 <Route path="/wallets" element={
