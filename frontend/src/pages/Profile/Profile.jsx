@@ -51,7 +51,7 @@ const Profile = () => {
                 <div className="lg:col-span-1 space-y-6">
                     <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] shadow-xl border border-slate-200 dark:border-slate-800 text-center">
                         <div className="relative inline-block mb-4">
-                            <div className="w-32 h-32 rounded-[2.5rem] bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-5xl text-white font-semibold shadow-2xl shadow-primary/20">
+                            <div className="w-32 h-32 rounded-[2.5rem] bg-linear-to-tr from-primary to-purple-500 flex items-center justify-center text-5xl text-white font-semibold shadow-2xl shadow-primary/20">
                                 {user?.name?.charAt(0).toUpperCase()}
                             </div>
                             <button className="absolute bottom-0 right-0 p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 text-primary hover:scale-110 transition-transform">

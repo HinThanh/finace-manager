@@ -63,11 +63,11 @@ const Sidebar = ({ isOpen, onClose }) => {
             <aside className={`fixed inset-y-0 left-0 w-72 sidebar-bg dark:bg-slate-900 border-r border-slate-100 dark:border-slate-800 z-50 transform ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 transition-transform duration-300 ease-in-out`}>
                 <div className="px-6 mb-10">
                     <Link to="/" className="flex items-center space-x-3 transition-transform">
-                        <div className="w-12 h-12 bg-linear-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
-                            <FiPieChart className="text-white text-2xl" />
+                        <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center shadow-lg transition-transform overflow-hidden">
+                            <img src="/image.png" alt="Logo" className="w-10 h-10 object-contain" />
                         </div>
                         <div>
-                            <span className="text-lg font-semibold tracking-tight text-slate-800 dark:text-white">Antigravity</span>
+                            <span className="text-lg font-semibold tracking-tight text-slate-800 dark:text-white">{t('sidebar.app_name')}</span>
                             <p className="text-[10px] uppercase font-medium tracking-widest text-slate-400">Personal Finance</p>
                         </div>
                     </Link>
