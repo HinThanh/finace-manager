@@ -41,7 +41,12 @@
         "welcome_back": "Chào mừng quay trở lại!",
         "all": "Tất cả",
         "default": "Mặc định",
-        "no_data": "Không có dữ liệu"
+        "no_data": "Không có dữ liệu",
+        "type": "Loại",
+        "category": "Danh mục",
+        "wallet": "Ví",
+        "confirm_delete": "Xác nhận xóa",
+        "success": "Thành công"
     },
     "auth": {
         "login_title": "Xin chào!",
@@ -126,14 +131,26 @@
         "confirm": "Xác nhận",
         "add": "Thêm",
         "all_types": "Tất cả loại",
-        "all_categories": "Tất cả danh mục"
+        "all_categories": "Tất cả danh mục",
+        "from_date": "Từ ngày",
+        "to_date": "Đến ngày",
+        "clear_filter": "Xóa bộ lọc"
     },
     "statistics": {
         "error_loading": "Không thể tải dữ liệu thống kê",
         "monthly_trend": "Xu hướng Thu chi",
         "category_share": "Phân bổ theo danh mục",
         "top_categories": "Top danh mục sử dụng",
-        "month_label": "Tháng {{month}}"
+        "month_label": "Tháng {{month}}",
+        "view_by": "Xem theo",
+        "period_day": "Ngày",
+        "period_week": "Tuần",
+        "period_month": "Tháng",
+        "period_year": "Năm",
+        "trend_day": "Xu hướng theo ngày",
+        "trend_week": "Xu hướng theo tuần",
+        "trend_month": "Xu hướng theo tháng",
+        "trend_year": "Xu hướng theo năm"
     },
     "wallets": {
         "title": "Ví của tôi",
@@ -166,7 +183,8 @@
         "bank": "Ngân hàng",
         "e_wallet": "Ví điện tử",
         "credit_card": "Thẻ tín dụng",
-        "other": "Khác"
+        "other": "Khác",
+        "low_balance_warning": "⚠️ Số dư dưới 100.000đ!"
     },
     "categories": {
         "title": "Danh mục chi tiêu",
@@ -214,11 +232,29 @@
         "title": "Lời nhắc & Đăng ký",
         "subtitle": "Quản lý các hóa đơn và nhắc nhở định kỳ",
         "add_new": "Thêm nhắc nhở",
+        "edit": "Sửa nhắc nhở",
         "overdue": "Quá hạn",
         "deadline": "Hạn chót",
-        "mark_paid": "Đã thanh toán",
+        "mark_paid": "✓ Đánh dấu đã trả",
         "error_loading": "Không thể tải danh sách nhắc nhở",
-        "mark_success": "Đã đánh dấu hoàn thành"
+        "mark_success": "Đã đánh dấu hoàn thành",
+        "created": "Tạo nhắc nhở thành công",
+        "updated": "Cập nhật nhắc nhở thành công",
+        "deleted": "Xóa nhắc nhở thành công",
+        "no_reminders": "Chưa có nhắc nhở nào",
+        "delete_confirm": "Bạn có chắc muốn xóa nhắc nhở này?",
+        "label_title": "Tiêu đề",
+        "label_amount": "Số tiền",
+        "label_recurrence": "Lặp lại",
+        "label_date": "Ngày nhắc",
+        "placeholder_title": "VD: Tiền điện, Tiền internet...",
+        "select_category": "-- Chọn danh mục --",
+        "select_wallet": "-- Chọn ví --",
+        "once": "Một lần",
+        "daily": "Hằng ngày",
+        "weekly": "Hằng tuần",
+        "monthly": "Hằng tháng",
+        "yearly": "Hằng năm"
     },
     "export": {
         "success": "Xuất file thành công!",
@@ -241,5 +277,11 @@
         "export_error": "Không thể sao lưu",
         "import_error": "Không thể khôi phục",
         "confirm_restore": "Dữ liệu hiện tại sẽ bị ghi đè. Bạn có chắc chắn?"
+    },
+    "daily_reminder": {
+        "title": "📝 Nhắc ghi chép hàng ngày",
+        "message": "Hôm nay bạn chưa ghi chép bất kỳ khoản thu chi nào. Hãy dành ít phút để cập nhật nhé!",
+        "dismiss": "Để sau",
+        "add_now": "Ghi chép ngay"
     }
 }

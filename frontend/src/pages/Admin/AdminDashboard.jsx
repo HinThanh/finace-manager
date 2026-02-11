@@ -137,7 +137,7 @@ const AdminDashboard = () => {
                                     <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center space-x-3">
-                                                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center text-white text-xs font-semibold">
+                                                <div className="w-8 h-8 rounded-full bg-linear-to-br from-primary to-purple-500 flex items-center justify-center text-white text-xs font-semibold">
                                                     {u.name?.charAt(0).toUpperCase()}
                                                 </div>
                                                 <div>
@@ -213,7 +213,7 @@ const AdminDashboard = () => {
 const StatCard = ({ title, value, icon: Icon, color, subtitle }) => (
     <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-xl hover:border-blue-500/30 transition-all group">
         <div className="flex items-start justify-between mb-4">
-            <div className={`p-3 rounded-xl bg-gradient-to-br ${color} text-white shadow-lg group-hover:scale-110 transition-transform`}>
+            <div className={`p-3 rounded-xl bg-linear-to-br ${color} text-white shadow-lg group-hover:scale-110 transition-transform`}>
                 <Icon className="w-5 h-5" />
             </div>
         </div>

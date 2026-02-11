@@ -135,8 +135,8 @@ const Dashboard = () => {
                             key={period.key}
                             onClick={() => setActivePeriod(period.key)}
                             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${activePeriod === period.key
-                                    ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-800 dark:text-white'
-                                    : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                                ? 'bg-white dark:bg-slate-800 shadow-sm text-slate-800 dark:text-white'
+                                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                                 }`}
                         >
                             {period.label}
@@ -228,7 +228,7 @@ const Dashboard = () => {
                         {suggestions.map((tip, index) => (
                             <div key={index} className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:border-blue-500/30 transition-all group">
                                 <div className="flex items-start space-x-4">
-                                    <div className="text-3xl flex-shrink-0 group-hover:scale-110 transition-transform">{tip.icon}</div>
+                                    <div className="text-3xl shrink-0 group-hover:scale-110 transition-transform">{tip.icon}</div>
                                     <div>
                                         <p className="text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">{tip.message}</p>
                                     </div>

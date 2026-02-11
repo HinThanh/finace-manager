@@ -2,15 +2,22 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-toastify';
-import { FiMail, FiLock, FiUser, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiGlobe } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 
+const languages = [
+    { code: 'vi', label: '🇻🇳 Tiếng Việt' },
+    { code: 'en', label: '🇺🇸 English' },
+    { code: 'ja', label: '🇯🇵 日本語' },
+];
+
 const Login = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [showLang, setShowLang] = useState(false);
     const { login } = useAuth();
     const navigate = useNavigate();
 
@@ -30,8 +37,39 @@ const Login = () => {
         setIsLoading(false);
     };
 
+    const changeLanguage = (code) => {
+        i18n.changeLanguage(code);
+        setShowLang(false);
+    };
+
+    const currentLang = languages.find(l => l.code === i18n.language) || languages[0];
+
     return (
-        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-950 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-950 p-4 relative">
+            {/* Language Switcher */}
+            <div className="absolute top-6 right-6 z-10">
+                <button
+                    onClick={() => setShowLang(!showLang)}
+                    className="flex items-center space-x-2 px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:shadow-md transition-all text-sm font-medium text-slate-700 dark:text-slate-300"
+                >
+                    <FiGlobe className="w-4 h-4 text-primary" />
+                    <span>{currentLang.label}</span>
+                </button>
+                {showLang && (
+                    <div className="absolute right-0 mt-2 w-44 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden animate-fadeIn">
+                        {languages.map((lang) => (
+                            <button
+                                key={lang.code}
+                                onClick={() => changeLanguage(lang.code)}
+                                className={`w-full px-4 py-3 text-left text-sm font-medium transition-colors ${i18n.language === lang.code ? 'bg-primary/10 text-primary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                            >
+                                {lang.label}
+                            </button>
+                        ))}
+                    </div>
+                )}
+            </div>
+
             <div className="w-full max-w-md animate-fadeIn">
                 <div className="bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
                     <div className="p-8">

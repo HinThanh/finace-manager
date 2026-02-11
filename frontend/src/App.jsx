@@ -16,6 +16,7 @@ import Reminders from './pages/Reminders/Reminders';
 import Profile from './pages/Profile/Profile';
 import Statistics from './pages/Statistics/Statistics';
 import AdminDashboard from './pages/Admin/AdminDashboard';
+import DailyReminder from './components/common/DailyReminder';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
@@ -35,7 +36,7 @@ const ProtectedRoute = ({ children }) => {
         return <Navigate to="/login" replace />;
     }
 
-    return <DashboardLayout>{children}</DashboardLayout>;
+    return <DashboardLayout>{children}<DailyReminder /></DashboardLayout>;
 };
 
 const AppContent = () => {

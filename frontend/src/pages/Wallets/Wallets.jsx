@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FiPlus, FiCreditCard, FiTrendingUp, FiArrowRight, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiPlus, FiCreditCard, FiTrendingUp, FiArrowRight, FiEdit2, FiTrash2, FiAlertTriangle } from 'react-icons/fi';
 import api from '../../services/api';
 import { toast } from 'react-toastify';
 
@@ -114,7 +114,7 @@ const Wallets = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {wallets.map((wallet) => (
-                    <div key={wallet.id} className="relative overflow-hidden bg-linear-to-br from-slate-900 to-slate-800 p-8 rounded-xl shadow-2xl text-white group hover:-translate-y-2 transition-all duration-300">
+                    <div key={wallet.id} className={`relative overflow-hidden bg-linear-to-br from-slate-900 to-slate-800 p-8 rounded-xl shadow-2xl text-white group hover:-translate-y-2 transition-all duration-300 ${wallet.balance < 100000 ? 'ring-2 ring-amber-500/60' : ''}`}>
                         <div className="relative z-10">
                             <div className="flex justify-between items-start mb-12">
                                 <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-2xl">
@@ -145,11 +145,26 @@ const Wallets = () => {
                             </div>
                             <div className="space-y-1">
                                 <p className="text-slate-400 font-medium text-sm tracking-wide">{t('wallets.current_balance')}</p>
-                                <h3 className="text-3xl font-semibold tracking-tight">{formatCurrency(wallet.balance, i18n.language)}</h3>
+                                <div className="flex items-center gap-2">
+                                    <h3 className="text-3xl font-semibold tracking-tight">{formatCurrency(wallet.balance, i18n.language)}</h3>
+                                    {wallet.balance < 100000 && (
+                                        <div className="relative group/warn">
+                                            <FiAlertTriangle className="w-6 h-6 text-amber-400 animate-pulse" />
+                                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-amber-500 text-white text-xs font-medium rounded-lg whitespace-nowrap opacity-0 group-hover/warn:opacity-100 transition-opacity pointer-events-none">
+                                                {t('wallets.low_balance_warning')}
+                                                <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-amber-500"></div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                             <div className="mt-12 flex items-center justify-between">
                                 <p className="text-xl font-semibold">{wallet.name}</p>
-                                <FiTrendingUp className="text-emerald-400 text-2xl" />
+                                {wallet.balance < 100000 ? (
+                                    <FiAlertTriangle className="text-amber-400 text-2xl" />
+                                ) : (
+                                    <FiTrendingUp className="text-emerald-400 text-2xl" />
+                                )}
                             </div>
                         </div>
                         {/* Decorative circles */}

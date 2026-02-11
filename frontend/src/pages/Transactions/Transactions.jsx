@@ -29,6 +29,8 @@ const Transactions = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterType, setFilterType] = useState('all');
     const [filterCategory, setFilterCategory] = useState('all');
+    const [startDate, setStartDate] = useState('');
+    const [endDate, setEndDate] = useState('');
 
     // Modal states
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -48,13 +50,17 @@ const Transactions = () => {
 
     useEffect(() => {
         fetchData();
-    }, []);
+    }, [startDate, endDate]); // Add startDate and endDate to dependencies
 
     const fetchData = async () => {
         setLoading(true);
         try {
+            const params = {};
+            if (startDate) params.start_date = startDate;
+            if (endDate) params.end_date = endDate;
+
             const [txRes, walletRes, catRes] = await Promise.all([
-                api.get('/transactions'),
+                api.get('/transactions', { params }),
                 api.get('/wallets'),
                 api.get('/categories')
             ]);
@@ -64,7 +70,8 @@ const Transactions = () => {
             setWallets(walletRes.data.data || []);
             setCategories(catRes.data.data || []);
         } catch (error) {
-            toast.error(t('transactions.error_loading_tx'));
+            console.error('Error:', error);
+            toast.error(t('common.error_occurred'));
         } finally {
             setLoading(false);
         }
@@ -119,8 +126,11 @@ const Transactions = () => {
             tx.category?.name?.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesType = filterType === 'all' || tx.type === filterType;
         const matchesCategory = filterCategory === 'all' || tx.category_id.toString() === filterCategory;
+        const txDate = tx.transaction_date;
+        const matchesStart = !startDate || txDate >= startDate;
+        const matchesEnd = !endDate || txDate <= endDate;
 
-        return matchesSearch && matchesType && matchesCategory;
+        return matchesSearch && matchesType && matchesCategory && matchesStart && matchesEnd;
     });
 
     const handleExport = async (format) => {
@@ -129,6 +139,8 @@ const Transactions = () => {
             if (filterType !== 'all') params.append('type', filterType);
             if (filterCategory !== 'all') params.append('category_id', filterCategory);
             if (searchTerm) params.append('search', searchTerm);
+            if (startDate) params.append('start_date', startDate);
+            if (endDate) params.append('end_date', endDate);
 
             const response = await api.get(`/export/transactions/${format}?${params.toString()}`, {
                 responseType: 'blob'
@@ -242,6 +254,38 @@ const Transactions = () => {
                             <option key={cat.id} value={cat.id}>{cat.name}</option>
                         ))}
                     </select>
+                    <div className="flex items-center space-x-2">
+                        <div className="relative">
+                            <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
+                            <input
+                                type="date"
+                                value={startDate}
+                                onChange={(e) => { setStartDate(e.target.value); }}
+                                className="pl-9 pr-3 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 w-40 dark:text-white"
+                                placeholder={t('transactions.from_date')}
+                            />
+                        </div>
+                        <span className="text-slate-400">→</span>
+                        <div className="relative">
+                            <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
+                            <input
+                                type="date"
+                                value={endDate}
+                                onChange={(e) => { setEndDate(e.target.value); }}
+                                className="pl-9 pr-3 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 w-40 dark:text-white"
+                                placeholder={t('transactions.to_date')}
+                            />
+                        </div>
+                        {(startDate || endDate) && (
+                            <button
+                                onClick={() => { setStartDate(''); setEndDate(''); }}
+                                className="p-2 text-slate-400 hover:text-rose-500 transition-colors"
+                                title={t('transactions.clear_filter')}
+                            >
+                                <FiX className="w-5 h-5" />
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
 

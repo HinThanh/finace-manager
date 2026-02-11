@@ -41,7 +41,12 @@
         "error_occurred": "エラーが発生しました。もう一度お試しください",
         "all": "すべて",
         "default": "デフォルト",
-        "no_data": "データなし"
+        "no_data": "データなし",
+        "type": "タイプ",
+        "category": "カテゴリ",
+        "wallet": "ウォレット",
+        "confirm_delete": "削除の確認",
+        "success": "成功"
     },
     "auth": {
         "login_title": "こんにちは！",
@@ -126,14 +131,26 @@
         "confirm": "確認",
         "add": "追加",
         "all_types": "すべてのタイプ",
-        "all_categories": "すべてのカテゴリ"
+        "all_categories": "すべてのカテゴリ",
+        "from_date": "開始日",
+        "to_date": "終了日",
+        "clear_filter": "フィルターをクリア"
     },
     "statistics": {
         "error_loading": "統計データを読み込めませんでした",
         "monthly_trend": "収支傾向",
         "category_share": "カテゴリ別配分",
         "top_categories": "上位カテゴリ",
-        "month_label": "{{month}}月"
+        "month_label": "{{month}}月",
+        "view_by": "表示単位",
+        "period_day": "日",
+        "period_week": "週",
+        "period_month": "月",
+        "period_year": "年",
+        "trend_day": "日別傾向",
+        "trend_week": "週別傾向",
+        "trend_month": "月別傾向",
+        "trend_year": "年別傾向"
     },
     "wallets": {
         "title": "マイウォレット",
@@ -166,7 +183,8 @@
         "bank": "銀行",
         "e_wallet": "電子マネー",
         "credit_card": "クレジットカード",
-        "other": "その他"
+        "other": "その他",
+        "low_balance_warning": "⚠️ 残高が100,000đ未満です！"
     },
     "categories": {
         "title": "支出カテゴリ",
@@ -214,11 +232,29 @@
         "title": "リマインダー・定額サービス",
         "subtitle": "請求書や定期的なリマインダーを管理します",
         "add_new": "リマインダーを追加",
+        "edit": "リマインダーを編集",
         "overdue": "期限切れ",
         "deadline": "期限",
-        "mark_paid": "支払い済みとしてマーク",
+        "mark_paid": "✓ 支払い済みにする",
         "error_loading": "リマインダーを読み込めませんでした",
-        "mark_success": "完了としてマークしました"
+        "mark_success": "完了としてマークしました",
+        "created": "リマインダーを作成しました",
+        "updated": "リマインダーを更新しました",
+        "deleted": "リマインダーを削除しました",
+        "no_reminders": "リマインダーはまだありません",
+        "delete_confirm": "このリマインダーを削除してもよろしいですか？",
+        "label_title": "タイトル",
+        "label_amount": "金額",
+        "label_recurrence": "繰り返し",
+        "label_date": "リマインダー日",
+        "placeholder_title": "例：電気代、インターネット...",
+        "select_category": "-- カテゴリを選択 --",
+        "select_wallet": "-- ウォレットを選択 --",
+        "once": "一度だけ",
+        "daily": "毎日",
+        "weekly": "毎週",
+        "monthly": "毎月",
+        "yearly": "毎年"
     },
     "export": {
         "success": "ファイルのエクスポートに成功しました！",
@@ -241,5 +277,11 @@
         "export_error": "バックアップに失敗しました",
         "import_error": "復元に失敗しました",
         "confirm_restore": "現在のデータが上書きされます。よろしいですか？"
+    },
+    "daily_reminder": {
+        "title": "📝 毎日の記録リマインダー",
+        "message": "今日はまだ収入や支出を記録していません。少し時間を取って更新しましょう！",
+        "dismiss": "後で",
+        "add_now": "今すぐ記録"
     }
 }

@@ -49,19 +49,20 @@ const Statistics = () => {
     const [periodData, setPeriodData] = useState([]);
     const [categoryData, setCategoryData] = useState([]);
     const [type, setType] = useState('expense');
+    const [period, setPeriod] = useState('month');
     const [month, setMonth] = useState(new Date().getMonth() + 1);
     const [year, setYear] = useState(new Date().getFullYear());
 
     useEffect(() => {
         fetchData();
-    }, [month, year, type]);
+    }, [month, year, type, period]);
 
     const fetchData = async () => {
         setLoading(true);
         try {
             const [summaryRes, periodRes, categoryRes] = await Promise.all([
                 api.get('/statistics/summary', { params: { period: 'month', month, year } }),
-                api.get('/statistics/by-period', { params: { group_by: 'month', limit: 12 } }),
+                api.get('/statistics/by-period', { params: { group_by: period, limit: period === 'day' ? 31 : period === 'week' ? 12 : period === 'year' ? 5 : 12 } }),
                 api.get('/statistics/by-category', { params: { type, period: 'month', month, year } })
             ]);
 
@@ -153,6 +154,20 @@ const Statistics = () => {
                 </div>
             </div>
 
+            {/* Period Switcher */}
+            <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mr-1">{t('statistics.view_by')}:</span>
+                {['day', 'week', 'month', 'year'].map(p => (
+                    <button
+                        key={p}
+                        onClick={() => setPeriod(p)}
+                        className={`px-4 py-2 text-sm font-medium rounded-xl transition-all ${period === p ? 'bg-primary text-white shadow-lg shadow-primary/30' : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-primary/30'}`}
+                    >
+                        {t(`statistics.period_${p}`)}
+                    </button>
+                ))}
+            </div>
+
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <StatCard
@@ -181,7 +196,7 @@ const Statistics = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Monthly Trend Bar Chart */}
                 <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-6">
-                    <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider">{t('statistics.monthly_trend')}</h3>
+                    <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider">{t(`statistics.trend_${period}`)}</h3>
                     <div className="h-64 sm:h-80">
                         <Bar
                             data={barData}
