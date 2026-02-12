@@ -94,12 +94,12 @@ const Budgets = () => {
         <div className="space-y-8 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('budgets.title')}</h1>
+                    <h1 className="text-xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('budgets.title')}</h1>
                     <p className="text-slate-500 dark:text-slate-400 mt-1">{t('budgets.subtitle')}</p>
                 </div>
                 <button
                     onClick={() => setIsAddModalOpen(true)}
-                    className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                    className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 sm:py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all text-sm"
                 >
                     <FiPlus className="w-5 h-5" />
                     <span>{t('budgets.add_new')}</span>
@@ -111,18 +111,18 @@ const Budgets = () => {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="bg-slate-900 text-white">
-                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.category_label')}</th>
-                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.amount_label')}</th>
-                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.period_label')}</th>
-                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.start_date')}</th>
-                                <th className="px-8 py-5 font-medium text-sm tracking-wider">{t('budgets.end_date')}</th>
-                                <th className="px-8 py-5 font-medium text-sm tracking-wider text-center">{t('budgets.actions')}</th>
+                                <th className="px-4 sm:px-8 py-4 sm:py-5 font-medium text-sm tracking-wider">{t('budgets.category_label')}</th>
+                                <th className="px-4 sm:px-8 py-4 sm:py-5 font-medium text-sm tracking-wider">{t('budgets.amount_label')}</th>
+                                <th className="px-4 sm:px-8 py-4 sm:py-5 font-medium text-sm tracking-wider hidden sm:table-cell">{t('budgets.period_label')}</th>
+                                <th className="px-4 sm:px-8 py-4 sm:py-5 font-medium text-sm tracking-wider hidden md:table-cell">{t('budgets.start_date')}</th>
+                                <th className="px-4 sm:px-8 py-4 sm:py-5 font-medium text-sm tracking-wider hidden md:table-cell">{t('budgets.end_date')}</th>
+                                <th className="px-4 sm:px-8 py-4 sm:py-5 font-medium text-sm tracking-wider text-center">{t('budgets.actions')}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50 dark:divide-slate-800">
                             {budgets.map((budget) => (
                                 <tr key={budget.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all group">
-                                    <td className="px-8 py-5">
+                                    <td className="px-4 sm:px-8 py-4 sm:py-5">
                                         <div className="flex items-center space-x-3">
                                             <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl">
                                                 <FiTarget />
@@ -132,7 +132,7 @@ const Budgets = () => {
                                             </span>
                                         </div>
                                     </td>
-                                    <td className="px-8 py-5">
+                                    <td className="px-4 sm:px-8 py-4 sm:py-5">
                                         <p className="font-semibold text-slate-800 dark:text-slate-200">
                                             {formatCurrency(budget.amount, i18n.language)}
                                         </p>
@@ -140,19 +140,19 @@ const Budgets = () => {
                                             {t('budgets.spent')}: {formatCurrency(budget.spent_amount, i18n.language)}
                                         </p>
                                     </td>
-                                    <td className="px-8 py-5">
+                                    <td className="px-4 sm:px-8 py-4 sm:py-5 hidden sm:table-cell">
                                         <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs font-semibold uppercase tracking-wider">
                                             {t(`budgets.${budget.period}`)}
                                         </span>
                                     </td>
-                                    <td className="px-8 py-5 text-sm text-slate-500 whitespace-nowrap">
+                                    <td className="px-4 sm:px-8 py-4 sm:py-5 text-sm text-slate-500 whitespace-nowrap hidden md:table-cell">
                                         {new Date(budget.start_date).toLocaleDateString(i18n.language === 'vi' ? 'vi-VN' : (i18n.language === 'ja' ? 'ja-JP' : 'en-US'))}
                                     </td>
-                                    <td className="px-8 py-5 text-sm text-slate-500 whitespace-nowrap">
+                                    <td className="px-4 sm:px-8 py-4 sm:py-5 text-sm text-slate-500 whitespace-nowrap hidden md:table-cell">
                                         {budget.end_date ? new Date(budget.end_date).toLocaleDateString(i18n.language === 'vi' ? 'vi-VN' : (i18n.language === 'ja' ? 'ja-JP' : 'en-US')) : '--'}
                                     </td>
-                                    <td className="px-8 py-5">
-                                        <div className="flex items-center justify-center space-x-3 opacity-0 group-hover:opacity-100 transition-all">
+                                    <td className="px-4 sm:px-8 py-4 sm:py-5">
+                                        <div className="flex items-center justify-center space-x-3 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
                                             <button
                                                 onClick={() => {
                                                     setEditingBudget(budget);
@@ -186,7 +186,7 @@ const Budgets = () => {
             {/* Add Budget Modal */}
             {isAddModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-xl p-5 sm:p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">{t('budgets.add_new')}</h2>
                             <button onClick={() => setIsAddModalOpen(false)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">

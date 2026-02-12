@@ -82,15 +82,15 @@ const Profile = () => {
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-fadeIn">
             <div>
-                <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('settings.title')}</h1>
+                <h1 className="text-xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('settings.title')}</h1>
                 <p className="text-slate-500 dark:text-slate-400 mt-1">{t('settings.subtitle')}</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
                 <div className="lg:col-span-1 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 text-center">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 text-center">
                         <div className="relative inline-block mb-4">
-                            <div className="w-32 h-32 rounded-xl bg-linear-to-tr from-primary to-purple-500 flex items-center justify-center text-5xl text-white font-semibold shadow-2xl shadow-primary/20">
+                            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-xl bg-linear-to-tr from-primary to-purple-500 flex items-center justify-center text-4xl sm:text-5xl text-white font-semibold shadow-2xl shadow-primary/20">
                                 {user?.name?.charAt(0).toUpperCase()}
                             </div>
                             <button className="absolute bottom-0 right-0 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 text-primary hover:scale-110 transition-transform">
@@ -108,7 +108,7 @@ const Profile = () => {
 
                 <div className="lg:col-span-2 space-y-8">
                     {/* Profile Section */}
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 border-none!">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 border-none!">
                         <h3 className="text-xl font-semibold text-slate-950 dark:text-white mb-8 flex items-center space-x-3">
                             <FiUser className="text-primary" />
                             <span>{t('settings.profile_info')}</span>
@@ -145,7 +145,7 @@ const Profile = () => {
                     </div>
 
                     {/* Security Section */}
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 border-none!">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 border-none!">
                         <h3 className="text-xl font-semibold text-slate-950 dark:text-white mb-8 flex items-center space-x-3">
                             <FiLock className="text-primary" />
                             <span>{t('settings.change_password')}</span>
@@ -196,7 +196,7 @@ const Profile = () => {
                     </div>
 
                     {/* Backup & Restore Section */}
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 border-none!">
+                    <div className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 border-none!">
                         <h3 className="text-xl font-semibold text-slate-950 dark:text-white mb-8 flex items-center space-x-3">
                             <FiDatabase className="text-primary" />
                             <span>{t('backup.title')}</span>

@@ -125,8 +125,8 @@ const Statistics = () => {
     return (
         <div className="space-y-8 animate-fadeIn">
             {/* Header & Filters */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <h1 className="text-3xl font-semibold text-slate-800 dark:text-white flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h1 className="text-xl sm:text-3xl font-semibold text-slate-800 dark:text-white flex items-center gap-3">
                     <FiPieChart className="text-blue-500" />
                     {t('common.reports')}
                 </h1>
@@ -169,7 +169,7 @@ const Statistics = () => {
             </div>
 
             {/* Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                 <StatCard
                     title={t('common.total_income')}
                     amount={summary?.total_income || 0}
@@ -193,9 +193,9 @@ const Statistics = () => {
                 />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
                 {/* Monthly Trend Bar Chart */}
-                <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-6">
+                <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-4 sm:space-y-6">
                     <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider">{t(`statistics.trend_${period}`)}</h3>
                     <div className="h-64 sm:h-80">
                         <Bar
@@ -213,7 +213,7 @@ const Statistics = () => {
                 </div>
 
                 {/* Category Pie Chart */}
-                <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-6">
+                <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800 space-y-4 sm:space-y-6">
                     <div className="flex items-center justify-between">
                         <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider">{t('statistics.category_share')}</h3>
                         <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
@@ -242,9 +242,9 @@ const Statistics = () => {
             </div>
 
             {/* Top Categories List */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800">
-                <h3 className="text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider mb-6">{t('statistics.top_categories')}</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+            <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800">
+                <h3 className="text-lg sm:text-xl font-semibold text-slate-800 dark:text-white uppercase tracking-wider mb-4 sm:mb-6">{t('statistics.top_categories')}</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-4 sm:gap-y-6">
                     {categoryData.slice(0, 6).map((item, idx) => (
                         <div key={idx} className="flex items-center justify-between group">
                             <div className="flex items-center gap-4">
@@ -281,7 +281,7 @@ const Statistics = () => {
 const StatCard = ({ title, amount, icon: Icon, color, bgColor }) => {
     const { i18n } = useTranslation();
     return (
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 group hover:border-blue-500/30 transition-all">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800 group hover:border-blue-500/30 transition-all">
             <div className="flex items-start justify-between">
                 <div className="space-y-1">
                     <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest">{title}</p>

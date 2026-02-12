@@ -81,19 +81,19 @@ const Categories = () => {
         <div className="space-y-12 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('categories.title')}</h1>
+                    <h1 className="text-xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('categories.title')}</h1>
                     <p className="text-slate-500 dark:text-slate-400 mt-1">{t('categories.subtitle')}</p>
                 </div>
                 <button
                     onClick={() => setIsAddModalOpen(true)}
-                    className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                    className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 sm:py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all text-sm"
                 >
                     <FiPlus className="w-5 h-5" />
                     <span>{t('categories.add_new')}</span>
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12">
                 {/* Expense Categories */}
                 <section className="space-y-6">
                     <div className="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -102,7 +102,7 @@ const Categories = () => {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                         {expenseCategories.map((category) => (
-                            <div key={category.id} className="group relative bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all">
+                            <div key={category.id} className="group relative bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all">
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style={{ backgroundColor: `${category.color}15`, color: category.color }}>
                                     {category.icon}
                                 </div>
@@ -110,7 +110,7 @@ const Categories = () => {
                                 {category.is_default && <span className="text-[10px] text-slate-400 font-medium uppercase tracking-tight">{t('common.default')}</span>}
 
                                 {!category.is_default && (
-                                    <div className="absolute top-4 right-4 flex space-x-1 opacity-0 group-hover:opacity-100 transition-all">
+                                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 flex space-x-1 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
                                         <button
                                             onClick={() => {
                                                 setEditingCategory(category);
@@ -141,7 +141,7 @@ const Categories = () => {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                         {incomeCategories.map((category) => (
-                            <div key={category.id} className="group relative bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all">
+                            <div key={category.id} className="group relative bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all">
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style={{ backgroundColor: `${category.color}15`, color: category.color }}>
                                     {category.icon}
                                 </div>
@@ -149,7 +149,7 @@ const Categories = () => {
                                 {category.is_default && <span className="text-[10px] text-slate-400 font-medium uppercase tracking-tight">{t('common.default')}</span>}
 
                                 {!category.is_default && (
-                                    <div className="absolute top-4 right-4 flex space-x-1 opacity-0 group-hover:opacity-100 transition-all">
+                                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 flex space-x-1 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
                                         <button
                                             onClick={() => {
                                                 setEditingCategory(category);

@@ -134,12 +134,12 @@ const Reminders = () => {
         <div className="space-y-8 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('reminders.title')}</h1>
+                    <h1 className="text-xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('reminders.title')}</h1>
                     <p className="text-slate-500 dark:text-slate-400 mt-1">{t('reminders.subtitle')}</p>
                 </div>
                 <button
                     onClick={openAdd}
-                    className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                    className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 sm:py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all text-sm"
                 >
                     <FiPlus className="w-5 h-5" />
                     <span>{t('reminders.add_new')}</span>
@@ -155,12 +155,12 @@ const Reminders = () => {
                     </button>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     {reminders.map((reminder) => {
                         const isOverdue = new Date(reminder.next_reminder_date) < new Date() && reminder.is_active;
 
                         return (
-                            <div key={reminder.id} className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 group">
+                            <div key={reminder.id} className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 group">
                                 <div className="flex items-center justify-between mb-6">
                                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-lg ${!reminder.is_active ? 'bg-emerald-100 text-emerald-600' : isOverdue ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600'}`}>
                                         {!reminder.is_active ? <FiCheckCircle /> : <FiClock />}
@@ -169,10 +169,10 @@ const Reminders = () => {
                                         {isOverdue && reminder.is_active && (
                                             <span className="px-3 py-1 bg-rose-50 text-rose-500 rounded-full text-[10px] font-semibold uppercase tracking-wider">{t('reminders.overdue')}</span>
                                         )}
-                                        <button onClick={() => openEdit(reminder)} className="p-2 text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors opacity-0 group-hover:opacity-100">
+                                        <button onClick={() => openEdit(reminder)} className="p-2 text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors sm:opacity-0 sm:group-hover:opacity-100">
                                             <FiEdit2 className="w-4 h-4" />
                                         </button>
-                                        <button onClick={() => setDeleteConfirm(reminder.id)} className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-lg transition-colors opacity-0 group-hover:opacity-100">
+                                        <button onClick={() => setDeleteConfirm(reminder.id)} className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-lg transition-colors sm:opacity-0 sm:group-hover:opacity-100">
                                             <FiTrash2 className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -221,7 +221,7 @@ const Reminders = () => {
             {/* Add/Edit Modal */}
             {showModal && (
                 <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowModal(false)}>
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-8 rounded-xl shadow-2xl animate-slideUp" onClick={(e) => e.stopPropagation()}>
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-md p-5 sm:p-8 rounded-xl shadow-2xl animate-slideUp overflow-y-auto max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-xl font-semibold text-slate-950 dark:text-white">
                                 {editingReminder ? (t('reminders.edit') || 'Sửa nhắc nhở') : t('reminders.add_new')}

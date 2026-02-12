@@ -185,37 +185,37 @@ const Transactions = () => {
     if (loading && transactions.length === 0) return <div className="flex items-center justify-center min-h-[400px]"><div className="spinner"></div></div>;
 
     return (
-        <div className="space-y-8 animate-fadeIn p-4 sm:p-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="space-y-8 animate-fadeIn p-2 sm:p-4 md:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
                 <div>
-                    <h1 className="text-3xl font-semibold text-slate-800 dark:text-white">{t('common.transactions')}</h1>
-                    <p className="text-slate-500 mt-1">{t('transactions.subtitle')}</p>
+                    <h1 className="text-xl sm:text-3xl font-semibold text-slate-800 dark:text-white">{t('common.transactions')}</h1>
+                    <p className="text-slate-500 mt-1 text-sm">{t('transactions.subtitle')}</p>
                 </div>
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center flex-wrap gap-2 sm:space-x-3">
                     <button
                         onClick={() => handleExport('excel')}
-                        className="flex items-center space-x-2 px-5 py-4 bg-emerald-500 text-white font-medium rounded-xl shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center space-x-2 px-3 sm:px-5 py-3 sm:py-4 bg-emerald-500 text-white font-medium rounded-xl shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/40 transform hover:-translate-y-1 transition-all text-sm"
                     >
                         <FiDownload className="w-5 h-5" />
                         <span>Excel</span>
                     </button>
                     <button
                         onClick={() => handleExport('pdf')}
-                        className="flex items-center space-x-2 px-5 py-4 bg-rose-500 text-white font-medium rounded-xl shadow-lg shadow-rose-500/30 hover:shadow-rose-500/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center space-x-2 px-3 sm:px-5 py-3 sm:py-4 bg-rose-500 text-white font-medium rounded-xl shadow-lg shadow-rose-500/30 hover:shadow-rose-500/40 transform hover:-translate-y-1 transition-all text-sm"
                     >
                         <FiFileText className="w-5 h-5" />
                         <span>PDF</span>
                     </button>
                     <button
                         onClick={() => setIsImportModalOpen(true)}
-                        className="flex items-center space-x-2 px-5 py-4 bg-amber-500 text-white font-medium rounded-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-500/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center space-x-2 px-3 sm:px-5 py-3 sm:py-4 bg-amber-500 text-white font-medium rounded-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-500/40 transform hover:-translate-y-1 transition-all text-sm"
                     >
                         <FiUpload className="w-5 h-5" />
                         <span>Import</span>
                     </button>
                     <button
                         onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center space-x-2 px-4 sm:px-6 py-3 sm:py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all text-sm"
                     >
                         <FiPlus className="w-5 h-5" />
                         <span>{t('transactions.add_new')}</span>
@@ -223,22 +223,22 @@ const Transactions = () => {
                 </div>
             </div>
 
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2">
-                <div className="relative group flex-1 max-w-md">
+            <div className="flex flex-col gap-3 py-2">
+                <div className="relative group w-full">
                     <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" />
                     <input
                         type="text"
                         placeholder={t('common.search')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-12 pr-6 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 w-full transition-all outline-none"
+                        className="pl-12 pr-6 py-3 sm:py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 w-full transition-all outline-none"
                     />
                 </div>
-                <div className="flex items-center space-x-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4">
                     <select
                         value={filterType}
                         onChange={(e) => setFilterType(e.target.value)}
-                        className="px-4 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20"
+                        className="px-3 sm:px-4 py-3 sm:py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 flex-1 min-w-[120px]"
                     >
                         <option value="all">{t('transactions.all_types')}</option>
                         <option value="income">{t('common.income')}</option>
@@ -247,45 +247,45 @@ const Transactions = () => {
                     <select
                         value={filterCategory}
                         onChange={(e) => setFilterCategory(e.target.value)}
-                        className="px-4 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 max-w-[200px]"
+                        className="px-3 sm:px-4 py-3 sm:py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 flex-1 min-w-[120px] max-w-full"
                     >
                         <option value="all">{t('transactions.all_categories')}</option>
                         {categories.map(cat => (
                             <option key={cat.id} value={cat.id}>{cat.name}</option>
                         ))}
                     </select>
-                    <div className="flex items-center space-x-2">
-                        <div className="relative">
-                            <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
-                            <input
-                                type="date"
-                                value={startDate}
-                                onChange={(e) => { setStartDate(e.target.value); }}
-                                className="pl-9 pr-3 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 w-40 dark:text-white"
-                                placeholder={t('transactions.from_date')}
-                            />
-                        </div>
-                        <span className="text-slate-400">→</span>
-                        <div className="relative">
-                            <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
-                            <input
-                                type="date"
-                                value={endDate}
-                                onChange={(e) => { setEndDate(e.target.value); }}
-                                className="pl-9 pr-3 py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 w-40 dark:text-white"
-                                placeholder={t('transactions.to_date')}
-                            />
-                        </div>
-                        {(startDate || endDate) && (
-                            <button
-                                onClick={() => { setStartDate(''); setEndDate(''); }}
-                                className="p-2 text-slate-400 hover:text-rose-500 transition-colors"
-                                title={t('transactions.clear_filter')}
-                            >
-                                <FiX className="w-5 h-5" />
-                            </button>
-                        )}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative flex-1 min-w-[130px]">
+                        <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
+                        <input
+                            type="date"
+                            value={startDate}
+                            onChange={(e) => { setStartDate(e.target.value); }}
+                            className="pl-9 pr-3 py-3 sm:py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 w-full dark:text-white"
+                            placeholder={t('transactions.from_date')}
+                        />
                     </div>
+                    <span className="text-slate-400">→</span>
+                    <div className="relative flex-1 min-w-[130px]">
+                        <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
+                        <input
+                            type="date"
+                            value={endDate}
+                            onChange={(e) => { setEndDate(e.target.value); }}
+                            className="pl-9 pr-3 py-3 sm:py-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/20 w-full dark:text-white"
+                            placeholder={t('transactions.to_date')}
+                        />
+                    </div>
+                    {(startDate || endDate) && (
+                        <button
+                            onClick={() => { setStartDate(''); setEndDate(''); }}
+                            className="p-2 text-slate-400 hover:text-rose-500 transition-colors"
+                            title={t('transactions.clear_filter')}
+                        >
+                            <FiX className="w-5 h-5" />
+                        </button>
+                    )}
                 </div>
             </div>
 

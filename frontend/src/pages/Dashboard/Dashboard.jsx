@@ -120,7 +120,7 @@ const Dashboard = () => {
             {/* Header with Welcome */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-4xl font-semibold text-slate-800 dark:text-white tracking-tight italic">
+                    <h1 className="text-2xl sm:text-4xl font-semibold text-slate-800 dark:text-white tracking-tight italic">
                         {t('dashboard.hello')} <span className="text-blue-600">{user?.name || 'User'}</span>
                     </h1>
                     <p className="text-slate-500 font-normal mt-1 uppercase tracking-widest text-xs">{t('dashboard.welcome_back_subtitle')}</p>
@@ -179,8 +179,8 @@ const Dashboard = () => {
                             {t('common.view_all')} <FiChevronRight />
                         </Link>
                     </div>
-                    <div className="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
-                        <div className="h-80 w-full">
+                    <div className="bg-white dark:bg-slate-900 p-4 sm:p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                        <div className="h-56 sm:h-80 w-full">
                             <Line
                                 data={lineData}
                                 options={{
@@ -245,7 +245,7 @@ const Dashboard = () => {
 const SummaryCard = ({ title, amount, icon: Icon, color, trend }) => {
     const { i18n } = useTranslation();
     return (
-        <div className="relative group overflow-hidden bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none hover:border-blue-500/30 transition-all cursor-default">
+        <div className="relative group overflow-hidden bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none hover:border-blue-500/30 transition-all cursor-default">
             <div className="absolute -right-4 -top-4 w-24 h-24 bg-linear-to-br opacity-5 rounded-full blur-2xl group-hover:opacity-10 transition-opacity"></div>
             <div className="relative z-10 flex flex-col space-y-4">
                 <div className="flex items-center justify-between">
@@ -256,7 +256,7 @@ const SummaryCard = ({ title, amount, icon: Icon, color, trend }) => {
                 </div>
                 <div>
                     <p className="text-sm font-medium text-slate-400 uppercase tracking-widest mb-1">{title}</p>
-                    <h4 className="text-3xl font-semibold text-slate-800 dark:text-white flex items-baseline gap-1">
+                    <h4 className="text-xl sm:text-3xl font-semibold text-slate-800 dark:text-white flex items-baseline gap-1">
                         {formatCurrency(amount, i18n.language)}
                     </h4>
                 </div>

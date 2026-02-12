@@ -88,23 +88,23 @@ const Wallets = () => {
     if (loading && wallets.length === 0) return <div className="flex items-center justify-center h-96"><div className="spinner"></div></div>;
 
     return (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-6 sm:space-y-8 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('wallets.title')}</h1>
+                    <h1 className="text-xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">{t('wallets.title')}</h1>
                     <p className="text-slate-500 dark:text-slate-400 mt-1">{t('wallets.subtitle')}</p>
                 </div>
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center flex-wrap gap-2 sm:space-x-3">
                     <button
                         onClick={() => setIsTransferModalOpen(true)}
-                        className="flex items-center justify-center space-x-2 px-6 py-4 bg-slate-100 dark:bg-slate-800 text-slate-950 dark:text-white font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                        className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 sm:py-4 bg-slate-100 dark:bg-slate-800 text-slate-950 dark:text-white font-medium rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all text-sm"
                     >
                         <FiArrowRight className="w-5 h-5" />
                         <span>{t('wallets.transfer')}</span>
                     </button>
                     <button
                         onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center justify-center space-x-2 px-6 py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all"
+                        className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 sm:py-4 bg-primary text-white font-medium rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/40 transform hover:-translate-y-1 transition-all text-sm"
                     >
                         <FiPlus className="w-5 h-5" />
                         <span>{t('wallets.add_new')}</span>
@@ -112,11 +112,11 @@ const Wallets = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
                 {wallets.map((wallet) => (
-                    <div key={wallet.id} className={`relative overflow-hidden bg-linear-to-br from-slate-900 to-slate-800 p-8 rounded-xl shadow-2xl text-white group hover:-translate-y-2 transition-all duration-300 ${wallet.balance < 100000 ? 'ring-2 ring-amber-500/60' : ''}`}>
+                    <div key={wallet.id} className={`relative overflow-hidden bg-linear-to-br from-slate-900 to-slate-800 p-5 sm:p-8 rounded-xl shadow-2xl text-white group hover:-translate-y-2 transition-all duration-300 ${wallet.balance < 100000 ? 'ring-2 ring-amber-500/60' : ''}`}>
                         <div className="relative z-10">
-                            <div className="flex justify-between items-start mb-12">
+                            <div className="flex justify-between items-start mb-6 sm:mb-12">
                                 <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-2xl">
                                     <FiCreditCard />
                                 </div>
@@ -146,7 +146,7 @@ const Wallets = () => {
                             <div className="space-y-1">
                                 <p className="text-slate-400 font-medium text-sm tracking-wide">{t('wallets.current_balance')}</p>
                                 <div className="flex items-center gap-2">
-                                    <h3 className="text-3xl font-semibold tracking-tight">{formatCurrency(wallet.balance, i18n.language)}</h3>
+                                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">{formatCurrency(wallet.balance, i18n.language)}</h3>
                                     {wallet.balance < 100000 && (
                                         <div className="relative group/warn">
                                             <FiAlertTriangle className="w-6 h-6 text-amber-400 animate-pulse" />
@@ -158,7 +158,7 @@ const Wallets = () => {
                                     )}
                                 </div>
                             </div>
-                            <div className="mt-12 flex items-center justify-between">
+                            <div className="mt-6 sm:mt-12 flex items-center justify-between">
                                 <p className="text-xl font-semibold">{wallet.name}</p>
                                 {wallet.balance < 100000 ? (
                                     <FiAlertTriangle className="text-amber-400 text-2xl" />
